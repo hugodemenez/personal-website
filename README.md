@@ -1,6 +1,6 @@
 # Hugo Demenez
 
-Static personal site: one HTML page plus three canvas model scripts.
+Static personal site: one HTML page plus the plane and runner canvas model scripts.
 
 ## Preview
 
@@ -9,8 +9,6 @@ python3 -m http.server 8000
 ```
 
 Then open [http://localhost:8000](http://localhost:8000).
-
-`?slicer=3d` switches the Berkel drawing to the alternate 3D slicer.
 
 ## Deploy
 
