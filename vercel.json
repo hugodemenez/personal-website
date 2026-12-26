@@ -1,8 +1,6 @@
 {
-  "crons": [
-    {
-      "path": "/api/spotify/cron",
-      "schedule": "0 8 * * *"
-    }
-  ]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": ""
 }
