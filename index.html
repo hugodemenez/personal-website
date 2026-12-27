@@ -588,7 +588,11 @@ function back(){
 function launch(){
   locate();
   document.body.append(sprite);sprite.style.position="fixed";
-  intro=false;vel=pendingDy=0;
+  // Cancel the page-load sprint: timer, velocity, stride, and gait.
+  intro=false;introT=0;vel=pendingDy=0;
+  speed.v=speed.rate=0;peak=0;hard=false;restFor=0;stoppedFor=0;
+  state=2;fold.v=fold.rate=0;
+  stand();
   elapsed=0;jump=still.matches?"inline":"flight";
   sprite.hidden=false;
   const y=anchorY-scrollY;
