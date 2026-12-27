@@ -1,6 +1,6 @@
 # Hugo Demenez
 
-Static personal site: one HTML page plus the plane and runner canvas model scripts.
+Static personal site: one HTML page plus the plane, slicer, and runner canvas model scripts.
 
 ## Preview
 
