@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Developer, trader, and entrepreneur.">
+<meta property="og:title" content="Hugo Demenez">
+<meta property="og:description" content="Developer, trader, and entrepreneur.">
+<meta property="og:url" content="https://www.hugodemenez.fr/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hugo Demenez">
+<meta name="twitter:description" content="Developer, trader, and entrepreneur.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<title>Hugo Demenez</title>
+<style>
+:root{--bg:#fbfbfa;--fg:#26262a;--muted:#6f6f74;--line:#e4e4e1;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#131313;--fg:#d4d4d4;--muted:#8a8a8a;--line:#262626;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{touch-action:manipulation}
+#home-runner{display:inline-block;position:relative;width:0;height:0;vertical-align:baseline}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:44rem;margin:0 auto;padding:3.5rem 3.75rem 4rem 1.25rem}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1.5rem;margin-bottom:3.5rem}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:400;color:var(--fg);margin:0}
+h1{line-height:0}
+h2{font-size:1.875rem;letter-spacing:-.035em}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sig{display:block;width:min(100%,16.5rem);height:auto;overflow:visible;color:var(--fg)}
+.sig path{fill:none;stroke:currentColor;stroke-width:8.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;animation:sig-ink var(--t,.3s) cubic-bezier(.33,.1,.2,1) var(--s,0s) both}
+@keyframes sig-ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (min-width:640px){.sig{width:20.75rem}}
+@media (prefers-reduced-motion:reduce){.sig path{animation:none;stroke-dashoffset:0}}
+.fw{margin-top:1.5rem;position:relative}#slicer{display:block;width:100%;aspect-ratio:640/460;height:auto}
+#plane{display:inline-block;width:3.1em;height:1.3em;vertical-align:-.32em;margin:0 .12em;pointer-events:none}.copy{margin:0;color:var(--muted);line-height:1.625}.why p{margin-top:.75rem}.work{margin-top:3.5rem}.work p{margin-top:.75rem}.social{margin-top:2.5rem}.lnk{display:inline-flex;align-items:center;gap:.25rem;vertical-align:baseline;font-weight:500;color:var(--fg);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;transition:color .15s}.lnk:hover,.lnk:focus-visible{color:var(--accent,#c2410c)}.lnk svg{width:.75rem;height:.75rem;flex:none;fill:currentColor;transform:translateY(-1px)}
+.trading-candles{display:inline;width:.875rem;height:.875rem;margin:0 .25rem;vertical-align:baseline;transform:translateY(-1px)}
+@keyframes tradingCandleScroll{0%{transform:translateX(0)}4.444%{transform:translateX(-4px)}16.667%{transform:translateX(-4px)}21.111%{transform:translateX(-8px)}33.333%{transform:translateX(-8px)}37.778%{transform:translateX(-12px)}50%{transform:translateX(-12px)}54.444%{transform:translateX(-16px)}66.667%{transform:translateX(-16px)}71.111%{transform:translateX(-20px)}83.333%{transform:translateX(-20px)}87.778%{transform:translateX(-24px)}100%{transform:translateX(-24px)}}
+@keyframes tradingCandlePrint{0%{transform:scaleY(0)}6%{transform:scaleY(0.62)}11%{transform:scaleY(1.08)}16.5%,100%{transform:scaleY(1)}}
+.trading-candle-track{animation:tradingCandleScroll 9s ease-out infinite}
+.trading-candle{animation:tradingCandlePrint 9s ease-out infinite backwards;transform-box:view-box}
+@media (prefers-reduced-motion:reduce){.trading-candle-track,.trading-candle{animation:none}}
+#runner{display:block;position:fixed;top:0;right:0;width:56px;height:100vh;height:100dvh;pointer-events:none;background:transparent;z-index:10}
+.iso{--anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;--anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;--anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;--anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;--anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;--anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;--anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;--anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);--anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;}@media (prefers-color-scheme:light){.iso{--anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;--anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;--anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;--anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;--anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;--anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;--anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;--anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;}}.fw{cursor:grab;touch-action:pan-y;outline:none}.fw:active{cursor:grabbing}.fw:focus-visible{outline:1px solid var(--line);outline-offset:6px}
+@media (min-width:640px){main{padding:5.5rem 4rem 4rem 1.5rem}.work{margin-top:4.5rem}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><span class="sr-only">Hugo Demenez</span><svg class="sig" viewBox="0 0 1671.0 290.0" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path pathLength="1" style="--s:0.000s;--t:0.420s" d="M117.0 128.0C116.7 127.7 117.7 126.2 115.0 126.0C112.3 125.8 107.2 125.8 101.0 127.0C94.8 128.2 87.0 129.7 78.0 133.0C69.0 136.3 55.0 142.7 47.0 147.0C39.0 151.3 35.0 154.2 30.0 159.0C25.0 163.8 19.8 170.7 17.0 176.0C14.2 181.3 13.8 186.8 13.0 191.0C12.2 195.2 11.8 198.3 12.0 201.0C12.2 203.7 13.0 205.2 14.0 207.0C15.0 208.8 16.0 210.7 18.0 212.0C20.0 213.3 20.3 215.0 26.0 215.0C31.7 215.0 45.8 213.2 52.0 212.0C58.2 210.8 57.8 211.0 63.0 208.0C68.2 205.0 77.7 198.5 83.0 194.0C88.3 189.5 93.0 183.5 95.0 181.0C97.0 178.5 93.5 181.3 95.0 179.0C96.5 176.7 101.2 171.8 104.0 167.0C106.8 162.2 109.8 156.5 112.0 150.0C114.2 143.5 116.2 131.7 117.0 128.0"/>
+<path pathLength="1" style="--s:0.061s;--t:0.344s" d="M78.0 102.0C76.8 100.3 72.8 97.2 71.0 92.0C69.2 86.8 67.2 76.3 67.0 71.0C66.8 65.7 67.5 64.2 70.0 60.0C72.5 55.8 78.3 49.5 82.0 46.0C85.7 42.5 87.7 41.5 92.0 39.0C96.3 36.5 103.3 33.0 108.0 31.0C112.7 29.0 111.5 28.8 120.0 27.0C128.5 25.2 149.0 21.2 159.0 20.0C169.0 18.8 176.5 20.0 180.0 20.0"/>
+<path pathLength="1" style="--s:0.094s;--t:0.195s" d="M117.0 128.0L126.0 119.0"/>
+<path pathLength="1" style="--s:0.097s;--t:0.299s" d="M126.0 119.0C126.7 115.7 127.5 106.2 130.0 99.0C132.5 91.8 137.8 82.0 141.0 76.0C144.2 70.0 146.8 66.0 149.0 63.0C151.2 60.0 153.2 59.2 154.0 58.0C154.8 56.8 150.5 59.8 154.0 56.0C157.5 52.2 170.7 41.0 175.0 35.0C179.3 29.0 179.2 22.5 180.0 20.0"/>
+<path pathLength="1" style="--s:0.121s;--t:0.238s" d="M126.0 119.0C129.7 119.2 141.7 120.3 148.0 120.0C154.3 119.7 157.2 117.7 164.0 117.0C170.8 116.3 184.8 116.2 189.0 116.0"/>
+<path pathLength="1" style="--s:0.132s;--t:0.187s" d="M180.0 20.0L187.0 19.0"/>
+<path pathLength="1" style="--s:0.134s;--t:0.237s" d="M181.0 175.0C181.0 173.0 180.5 166.8 181.0 163.0C181.5 159.2 183.5 155.2 184.0 152.0C184.5 148.8 183.5 146.7 184.0 144.0C184.5 141.3 186.2 140.7 187.0 136.0C187.8 131.3 188.7 119.3 189.0 116.0"/>
+<path pathLength="1" style="--s:0.145s;--t:0.186s" d="M189.0 116.0L196.0 116.0"/>
+<path pathLength="1" style="--s:0.146s;--t:0.286s" d="M196.0 116.0C196.3 113.2 196.7 104.7 198.0 99.0C199.3 93.3 200.5 91.0 204.0 82.0C207.5 73.0 214.2 55.8 219.0 45.0C223.8 34.2 230.7 21.7 233.0 17.0"/>
+<path pathLength="1" style="--s:0.167s;--t:0.194s" d="M196.0 116.0L212.0 116.0"/>
+<path pathLength="1" style="--s:0.170s;--t:0.337s" d="M290.0 89.0C288.3 92.2 283.2 100.8 280.0 108.0C276.8 115.2 273.2 123.8 271.0 132.0C268.8 140.2 267.5 151.5 267.0 157.0C266.5 162.5 267.5 163.2 268.0 165.0C268.5 166.8 269.3 167.2 270.0 168.0C270.7 168.8 270.2 169.7 272.0 170.0C273.8 170.3 277.0 170.7 281.0 170.0C285.0 169.3 291.5 168.0 296.0 166.0C300.5 164.0 303.7 162.2 308.0 158.0C312.3 153.8 318.8 144.2 322.0 141.0C325.2 137.8 325.2 139.3 327.0 139.0C328.8 138.7 332.0 139.0 333.0 139.0"/>
+<path pathLength="1" style="--s:0.202s;--t:0.250s" d="M333.0 139.0C332.8 143.5 331.2 160.2 332.0 166.0C332.8 171.8 336.7 172.5 338.0 174.0C339.3 175.5 336.5 175.7 340.0 175.0C343.5 174.3 354.3 172.5 359.0 170.0C363.7 167.5 366.5 161.7 368.0 160.0"/>
+<path pathLength="1" style="--s:0.216s;--t:0.238s" d="M333.0 139.0C334.2 137.0 336.5 134.7 340.0 127.0C343.5 119.3 351.0 99.5 354.0 93.0C357.0 86.5 357.3 88.8 358.0 88.0"/>
+<path pathLength="1" style="--s:0.228s;--t:0.420s" d="M465.0 194.0C464.7 193.7 465.0 192.2 463.0 192.0C461.0 191.8 457.0 191.7 453.0 193.0C449.0 194.3 444.0 197.2 439.0 200.0C434.0 202.8 428.7 205.7 423.0 210.0C417.3 214.3 409.7 220.7 405.0 226.0C400.3 231.3 397.3 235.8 395.0 242.0C392.7 248.2 391.2 258.2 391.0 263.0C390.8 267.8 392.7 268.8 394.0 271.0C395.3 273.2 397.5 274.8 399.0 276.0C400.5 277.2 401.0 277.7 403.0 278.0C405.0 278.3 407.3 278.5 411.0 278.0C414.7 277.5 421.8 275.8 425.0 275.0C428.2 274.2 427.3 275.0 430.0 273.0C432.7 271.0 436.8 269.0 441.0 263.0C445.2 257.0 451.3 245.8 455.0 237.0C458.7 228.2 461.3 217.2 463.0 210.0C464.7 202.8 464.7 196.7 465.0 194.0"/>
+<path pathLength="1" style="--s:0.280s;--t:0.393s" d="M471.0 136.0C470.3 136.3 467.7 137.3 467.0 138.0C466.3 138.7 467.8 138.7 467.0 140.0C466.2 141.3 465.5 142.3 462.0 146.0C458.5 149.7 450.2 158.5 446.0 162.0C441.8 165.5 441.5 165.5 437.0 167.0C432.5 168.5 422.8 170.3 419.0 171.0C415.2 171.7 415.5 171.3 414.0 171.0C412.5 170.7 411.7 170.5 410.0 169.0C408.3 167.5 405.2 165.0 404.0 162.0C402.8 159.0 402.8 154.5 403.0 151.0C403.2 147.5 403.5 145.5 405.0 141.0C406.5 136.5 407.8 130.0 412.0 124.0C416.2 118.0 422.8 110.7 430.0 105.0C437.2 99.3 446.2 93.8 455.0 90.0C463.8 86.2 478.3 83.3 483.0 82.0"/>
+<path pathLength="1" style="--s:0.322s;--t:0.191s" d="M465.0 194.0L469.0 185.0"/>
+<path pathLength="1" style="--s:0.325s;--t:0.225s" d="M469.0 185.0C469.0 184.0 467.5 185.2 469.0 179.0C470.5 172.8 476.3 154.7 478.0 148.0C479.7 141.3 478.8 140.5 479.0 139.0"/>
+<path pathLength="1" style="--s:0.334s;--t:0.209s" d="M469.0 185.0C470.7 185.0 474.3 186.2 479.0 185.0C483.7 183.8 494.0 179.2 497.0 178.0"/>
+<path pathLength="1" style="--s:0.340s;--t:0.192s" d="M471.0 136.0C471.2 135.7 470.3 134.8 472.0 134.0C473.7 133.2 479.5 131.5 481.0 131.0"/>
+<path pathLength="1" style="--s:0.342s;--t:0.189s" d="M471.0 136.0C471.5 136.5 472.7 138.5 474.0 139.0C475.3 139.5 478.2 139.0 479.0 139.0"/>
+<path pathLength="1" style="--s:0.344s;--t:0.188s" d="M481.0 131.0L479.0 139.0"/>
+<path pathLength="1" style="--s:0.345s;--t:0.199s" d="M481.0 131.0L489.0 115.0"/>
+<path pathLength="1" style="--s:0.349s;--t:0.404s" d="M578.0 91.0C577.3 90.3 576.8 87.5 574.0 87.0C571.2 86.5 564.3 87.5 561.0 88.0C557.7 88.5 558.0 88.0 554.0 90.0C550.0 92.0 541.7 96.3 537.0 100.0C532.3 103.7 528.5 108.8 526.0 112.0C523.5 115.2 523.3 115.3 522.0 119.0C520.7 122.7 519.0 128.5 518.0 134.0C517.0 139.5 515.5 146.8 516.0 152.0C516.5 157.2 519.3 162.0 521.0 165.0C522.7 168.0 523.7 168.5 526.0 170.0C528.3 171.5 532.8 173.2 535.0 174.0C537.2 174.8 536.2 175.2 539.0 175.0C541.8 174.8 548.5 173.7 552.0 173.0C555.5 172.3 557.5 172.0 560.0 171.0C562.5 170.0 564.2 169.7 567.0 167.0C569.8 164.3 574.7 158.8 577.0 155.0C579.3 151.2 580.2 149.8 581.0 144.0C581.8 138.2 582.2 125.7 582.0 120.0C581.8 114.3 580.3 111.7 580.0 110.0"/>
+<path pathLength="1" style="--s:0.394s;--t:0.420s" d="M792.0 174.0C800.3 174.2 831.2 175.2 842.0 175.0C852.8 174.8 853.0 173.8 857.0 173.0C861.0 172.2 862.2 172.0 866.0 170.0C869.8 168.0 876.8 163.5 880.0 161.0C883.2 158.5 882.8 158.3 885.0 155.0C887.2 151.7 891.0 145.7 893.0 141.0C895.0 136.3 896.0 134.2 897.0 127.0C898.0 119.8 899.2 105.3 899.0 98.0C898.8 90.7 897.3 87.7 896.0 83.0C894.7 78.3 894.0 75.5 891.0 70.0C888.0 64.5 882.3 55.5 878.0 50.0C873.7 44.5 869.7 41.0 865.0 37.0C860.3 33.0 854.8 29.0 850.0 26.0C845.2 23.0 843.0 21.3 836.0 19.0C829.0 16.7 818.5 13.0 808.0 12.0C797.5 11.0 781.8 11.5 773.0 13.0C764.2 14.5 759.2 18.7 755.0 21.0C750.8 23.3 750.2 24.0 748.0 27.0C745.8 30.0 743.3 35.5 742.0 39.0C740.7 42.5 740.0 44.5 740.0 48.0C740.0 51.5 741.2 56.8 742.0 60.0C742.8 63.2 742.5 63.7 745.0 67.0C747.5 70.3 753.8 77.0 757.0 80.0C760.2 83.0 759.7 82.8 764.0 85.0C768.3 87.2 777.5 91.2 783.0 93.0C788.5 94.8 792.5 95.5 797.0 96.0C801.5 96.5 807.3 95.7 810.0 96.0C812.7 96.3 812.5 97.7 813.0 98.0"/>
+<path pathLength="1" style="--s:0.488s;--t:0.185s" d="M788.0 176.0L792.0 174.0"/>
+<path pathLength="1" style="--s:0.489s;--t:0.259s" d="M792.0 174.0C792.3 171.2 791.0 166.5 794.0 157.0C797.0 147.5 806.8 126.8 810.0 117.0C813.2 107.2 812.5 101.2 813.0 98.0"/>
+<path pathLength="1" style="--s:0.505s;--t:0.186s" d="M813.0 98.0L817.0 94.0"/>
+<path pathLength="1" style="--s:0.506s;--t:0.222s" d="M817.0 94.0C817.2 91.8 816.7 88.0 818.0 81.0C819.3 74.0 823.8 56.8 825.0 52.0"/>
+<path pathLength="1" style="--s:0.515s;--t:0.209s" d="M817.0 94.0C817.5 94.3 817.8 95.7 820.0 96.0C822.2 96.3 825.3 96.5 830.0 96.0C834.7 95.5 845.0 93.5 848.0 93.0"/>
+<path pathLength="1" style="--s:0.521s;--t:0.390s" d="M938.0 147.0C938.5 144.3 940.0 134.8 941.0 131.0C942.0 127.2 942.8 125.8 944.0 124.0C945.2 122.2 947.0 121.5 948.0 120.0C949.0 118.5 947.0 118.5 950.0 115.0C953.0 111.5 961.7 102.8 966.0 99.0C970.3 95.2 972.5 94.0 976.0 92.0C979.5 90.0 982.0 88.0 987.0 87.0C992.0 86.0 1002.2 85.8 1006.0 86.0C1009.8 86.2 1008.8 86.7 1010.0 88.0C1011.2 89.3 1012.8 91.5 1013.0 94.0C1013.2 96.5 1011.8 100.0 1011.0 103.0C1010.2 106.0 1009.7 109.2 1008.0 112.0C1006.3 114.8 1004.7 116.8 1001.0 120.0C997.3 123.2 991.8 127.5 986.0 131.0C980.2 134.5 971.5 138.5 966.0 141.0C960.5 143.5 957.7 145.0 953.0 146.0C948.3 147.0 940.5 146.8 938.0 147.0"/>
+<path pathLength="1" style="--s:0.563s;--t:0.263s" d="M938.0 147.0C938.0 148.7 937.5 154.0 938.0 157.0C938.5 160.0 938.5 162.2 941.0 165.0C943.5 167.8 949.3 172.5 953.0 174.0C956.7 175.5 958.2 174.7 963.0 174.0C967.8 173.3 975.8 172.5 982.0 170.0C988.2 167.5 997.0 160.8 1000.0 159.0"/>
+<path pathLength="1" style="--s:0.580s;--t:0.212s" d="M1035.0 174.0C1035.7 173.5 1038.2 172.8 1039.0 171.0C1039.8 169.2 1038.7 167.2 1040.0 163.0C1041.3 158.8 1045.8 148.8 1047.0 146.0"/>
+<path pathLength="1" style="--s:0.586s;--t:0.333s" d="M1047.0 146.0C1049.2 145.2 1054.5 146.5 1060.0 141.0C1065.5 135.5 1074.3 120.0 1080.0 113.0C1085.7 106.0 1090.3 102.2 1094.0 99.0C1097.7 95.8 1098.2 95.5 1102.0 94.0C1105.8 92.5 1113.2 90.7 1117.0 90.0C1120.8 89.3 1123.3 89.3 1125.0 90.0C1126.7 90.7 1127.0 89.8 1127.0 94.0C1127.0 98.2 1126.2 107.7 1125.0 115.0C1123.8 122.3 1120.7 133.3 1120.0 138.0C1119.3 142.7 1120.8 142.2 1121.0 143.0"/>
+<path pathLength="1" style="--s:0.617s;--t:0.250s" d="M1047.0 146.0C1047.3 143.0 1047.8 134.3 1049.0 128.0C1050.2 121.7 1051.7 115.3 1054.0 108.0C1056.3 100.7 1061.2 88.7 1063.0 84.0C1064.8 79.3 1064.2 80.7 1065.0 80.0C1065.8 79.3 1067.5 80.0 1068.0 80.0"/>
+<path pathLength="1" style="--s:0.631s;--t:0.212s" d="M1110.0 173.0L1121.0 143.0"/>
+<path pathLength="1" style="--s:0.637s;--t:0.186s" d="M1121.0 143.0L1127.0 141.0"/>
+<path pathLength="1" style="--s:0.639s;--t:0.187s" d="M1127.0 138.0C1127.2 137.7 1127.7 136.0 1128.0 136.0C1128.3 136.0 1129.2 137.7 1129.0 138.0C1128.8 138.3 1127.3 138.0 1127.0 138.0"/>
+<path pathLength="1" style="--s:0.640s;--t:0.183s" d="M1127.0 138.0L1127.0 141.0"/>
+<path pathLength="1" style="--s:0.641s;--t:0.400s" d="M1127.0 141.0C1128.2 140.5 1131.5 141.0 1134.0 138.0C1136.5 135.0 1137.5 129.2 1142.0 123.0C1146.5 116.8 1155.7 105.8 1161.0 101.0C1166.3 96.2 1168.3 95.8 1174.0 94.0C1179.7 92.2 1190.7 89.8 1195.0 90.0C1199.3 90.2 1199.3 92.7 1200.0 95.0C1200.7 97.3 1199.7 99.8 1199.0 104.0C1198.3 108.2 1198.2 113.5 1196.0 120.0C1193.8 126.5 1188.3 135.5 1186.0 143.0C1183.7 150.5 1181.7 160.3 1182.0 165.0C1182.3 169.7 1184.2 170.5 1188.0 171.0C1191.8 171.5 1201.5 168.8 1205.0 168.0C1208.5 167.2 1206.7 168.2 1209.0 166.0C1211.3 163.8 1217.3 156.8 1219.0 155.0"/>
+<path pathLength="1" style="--s:0.685s;--t:0.390s" d="M1246.0 147.0C1246.5 144.3 1248.0 134.8 1249.0 131.0C1250.0 127.2 1250.8 125.8 1252.0 124.0C1253.2 122.2 1255.0 121.5 1256.0 120.0C1257.0 118.5 1255.0 118.5 1258.0 115.0C1261.0 111.5 1269.7 102.8 1274.0 99.0C1278.3 95.2 1280.5 94.0 1284.0 92.0C1287.5 90.0 1290.0 88.0 1295.0 87.0C1300.0 86.0 1310.2 85.8 1314.0 86.0C1317.8 86.2 1316.8 86.7 1318.0 88.0C1319.2 89.3 1320.8 91.5 1321.0 94.0C1321.2 96.5 1319.8 100.0 1319.0 103.0C1318.2 106.0 1317.7 109.2 1316.0 112.0C1314.3 114.8 1312.7 116.8 1309.0 120.0C1305.3 123.2 1299.8 127.5 1294.0 131.0C1288.2 134.5 1279.5 138.5 1274.0 141.0C1268.5 143.5 1265.7 145.0 1261.0 146.0C1256.3 147.0 1248.5 146.8 1246.0 147.0"/>
+<path pathLength="1" style="--s:0.727s;--t:0.263s" d="M1246.0 147.0C1246.0 148.7 1245.5 154.0 1246.0 157.0C1246.5 160.0 1246.5 162.2 1249.0 165.0C1251.5 167.8 1257.3 172.5 1261.0 174.0C1264.7 175.5 1266.2 174.7 1271.0 174.0C1275.8 173.3 1283.8 172.5 1290.0 170.0C1296.2 167.5 1305.0 160.8 1308.0 159.0"/>
+<path pathLength="1" style="--s:0.744s;--t:0.201s" d="M1348.0 172.0L1354.0 152.0"/>
+<path pathLength="1" style="--s:0.748s;--t:0.255s" d="M1354.0 152.0C1353.8 151.7 1352.7 153.7 1353.0 150.0C1353.3 146.3 1353.7 139.2 1356.0 130.0C1358.3 120.8 1364.0 103.5 1367.0 95.0C1370.0 86.5 1372.8 81.7 1374.0 79.0"/>
+<path pathLength="1" style="--s:0.763s;--t:0.404s" d="M1354.0 152.0C1356.3 150.8 1363.2 150.5 1368.0 145.0C1372.8 139.5 1377.7 126.3 1383.0 119.0C1388.3 111.7 1395.3 105.0 1400.0 101.0C1404.7 97.0 1407.2 96.5 1411.0 95.0C1414.8 93.5 1419.7 92.5 1423.0 92.0C1426.3 91.5 1428.8 91.2 1431.0 92.0C1433.2 92.8 1435.2 95.7 1436.0 97.0C1436.8 98.3 1436.7 95.8 1436.0 100.0C1435.3 104.2 1434.3 114.5 1432.0 122.0C1429.7 129.5 1424.3 137.7 1422.0 145.0C1419.7 152.3 1417.8 161.5 1418.0 166.0C1418.2 170.5 1421.3 170.8 1423.0 172.0C1424.7 173.2 1424.5 173.7 1428.0 173.0C1431.5 172.3 1439.8 170.3 1444.0 168.0C1448.2 165.7 1451.5 160.5 1453.0 159.0"/>
+<path pathLength="1" style="--s:0.808s;--t:0.390s" d="M1483.0 147.0C1483.5 144.3 1485.0 134.8 1486.0 131.0C1487.0 127.2 1487.8 125.8 1489.0 124.0C1490.2 122.2 1492.0 121.5 1493.0 120.0C1494.0 118.5 1492.0 118.5 1495.0 115.0C1498.0 111.5 1506.7 102.8 1511.0 99.0C1515.3 95.2 1517.5 94.0 1521.0 92.0C1524.5 90.0 1527.0 88.0 1532.0 87.0C1537.0 86.0 1547.2 85.8 1551.0 86.0C1554.8 86.2 1553.8 86.7 1555.0 88.0C1556.2 89.3 1557.8 91.5 1558.0 94.0C1558.2 96.5 1556.8 100.0 1556.0 103.0C1555.2 106.0 1554.7 109.2 1553.0 112.0C1551.3 114.8 1549.7 116.8 1546.0 120.0C1542.3 123.2 1536.8 127.5 1531.0 131.0C1525.2 134.5 1516.5 138.5 1511.0 141.0C1505.5 143.5 1502.7 145.0 1498.0 146.0C1493.3 147.0 1485.5 146.8 1483.0 147.0"/>
+<path pathLength="1" style="--s:0.850s;--t:0.263s" d="M1483.0 147.0C1483.0 148.7 1482.5 154.0 1483.0 157.0C1483.5 160.0 1483.5 162.2 1486.0 165.0C1488.5 167.8 1494.3 172.5 1498.0 174.0C1501.7 175.5 1503.2 174.7 1508.0 174.0C1512.8 173.3 1520.8 172.5 1527.0 170.0C1533.2 167.5 1542.0 160.8 1545.0 159.0"/>
+<path pathLength="1" style="--s:0.867s;--t:0.376s" d="M1655.0 89.0C1654.3 90.7 1652.3 96.7 1651.0 99.0C1649.7 101.3 1650.5 100.5 1647.0 103.0C1643.5 105.5 1637.0 108.8 1630.0 114.0C1623.0 119.2 1613.5 126.5 1605.0 134.0C1596.5 141.5 1583.7 153.8 1579.0 159.0C1574.3 164.2 1576.8 162.3 1577.0 165.0C1577.2 167.7 1573.2 174.2 1580.0 175.0C1586.8 175.8 1605.5 171.0 1618.0 170.0C1630.5 169.0 1648.8 169.2 1655.0 169.0"/>
+<path pathLength="1" style="--s:0.906s;--t:0.245s" d="M1587.0 93.0C1590.2 92.2 1599.8 89.2 1606.0 88.0C1612.2 86.8 1616.3 86.3 1624.0 86.0C1631.7 85.7 1646.8 85.5 1652.0 86.0C1657.2 86.5 1654.5 88.5 1655.0 89.0"/>
+<path pathLength="1" style="--s:0.919s;--t:0.184s" d="M1655.0 89.0L1659.0 88.0"/>
+</svg></h1>
+  </header>
+
+  <section class="why">
+    <h2>Why engineering?</h2>
+    <p class="copy">As a kid I wandered looking at the sky, asking myself how such machines <canvas id="plane" role="img" aria-label="A small high-wing trainer plane marked F-HUGO"></canvas>could stay up there. That question is what pulled me into engineering.</p>
+    <p class="copy">From there I kept tinkering with code and with machines. I am always drawn to work that lasts and does its job without breaking. A Berkel flywheel is that idea in a smaller form: decades of use, ham sliced as fine as dentelle.</p>
+    <div class="iso fw" id="fw" tabindex="0" role="img" aria-label="Berkel volano flywheel slicer"><canvas id="slicer" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <section class="work">
+    <h2>My work</h2>
+    <p class="copy">I have been trading<svg aria-hidden="true" class="trading-candles" viewBox="0 0 12 12" fill="none"><defs><linearGradient id="tradingCandleFade" gradientUnits="userSpaceOnUse" x1="0" x2="12"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.1" stop-color="#fff" stop-opacity="0.32"/><stop offset="0.42" stop-color="#fff" stop-opacity="0.62"/><stop offset="0.71" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="tradingCandleMask" maskUnits="userSpaceOnUse" x="0" y="0" width="12" height="12"><rect width="12" height="12" fill="url(#tradingCandleFade)"/></mask></defs><g mask="url(#tradingCandleMask)"><g class="trading-candle-track"><g class="trading-candle" style="transform-origin:0 10px;animation-delay:-4.5s"><line x1="2" x2="2" y1="6.64" y2="11.12" stroke="currentColor" stroke-width="0.55"/><rect x="0.8" y="7.6" width="2.4" height="2.4000000000000004" rx="0.2" fill="currentColor"/></g><g class="trading-candle" style="transform-origin:0 7.6px;animation-delay:-3s"><line x1="6" x2="6" y1="3.76" y2="8.4" stroke="currentColor" stroke-width="0.55"/><rect x="4.8" y="4.72" width="2.4" height="2.88" rx="0.2" fill="currentColor"/></g><g class="trading-candle" style="transform-origin:0 4.72px;animation-delay:-1.5s"><line x1="10" x2="10" y1="3.6" y2="7.44" stroke="currentColor" stroke-width="0.55"/><rect x="8.8" y="4.72" width="2.4" height="1.4400000000000004" rx="0.2" fill="currentColor"/></g><g class="trading-candle" style="transform-origin:0 6.16px;animation-delay:0s"><line x1="14" x2="14" y1="1.84" y2="6.96" stroke="currentColor" stroke-width="0.55"/><rect x="12.8" y="3.12" width="2.4" height="3.04" rx="0.2" fill="currentColor"/></g><g class="trading-candle" style="transform-origin:0 3.12px;animation-delay:1.5s"><line x1="18" x2="18" y1="2.32" y2="7.76" stroke="currentColor" stroke-width="0.55"/><rect x="16.8" y="3.12" width="2.4" height="3.5199999999999996" rx="0.2" fill="currentColor"/></g><g class="trading-candle" style="transform-origin:0 6.64px;animation-delay:3s"><line x1="22" x2="22" y1="5.84" y2="10.96" stroke="currentColor" stroke-width="0.55"/><rect x="20.8" y="6.64" width="2.4" height="3.3600000000000003" rx="0.2" fill="currentColor"/></g><g class="trading-candle" style="transform-origin:0 10px;animation-delay:4.5s"><line x1="26" x2="26" y1="6.64" y2="11.12" stroke="currentColor" stroke-width="0.55"/><rect x="24.8" y="7.6" width="2.4" height="2.4000000000000004" rx="0.2" fill="currentColor"/></g><g class="trading-candle" style="transform-origin:0 7.6px;animation-delay:6s"><line x1="30" x2="30" y1="3.76" y2="8.4" stroke="currentColor" stroke-width="0.55"/><rect x="28.8" y="4.72" width="2.4" height="2.88" rx="0.2" fill="currentColor"/></g><g class="trading-candle" style="transform-origin:0 4.72px;animation-delay:7.5s"><line x1="34" x2="34" y1="3.6" y2="7.44" stroke="currentColor" stroke-width="0.55"/><rect x="32.8" y="4.72" width="2.4" height="1.4400000000000004" rx="0.2" fill="currentColor"/></g></g></g></svg>for almost a decade. What I learned along the way led me to build <a class="lnk" href="https://deltalytix.app" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewBox="0 0 255 255"><path fill-rule="evenodd" clip-rule="evenodd" d="M159 63L127.5 0V255H255L236.5 218H159V63Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M0 255L127.5 0V255H0ZM64 217L121 104V217H64Z"/></svg>Deltalytix</a> in public on <a class="lnk" href="https://github.com/hugodemenez/deltalytix" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewBox="0 0 98 96"><path d="M41.44 69.385C28.807 67.854 19.906 58.762 19.906 46.99c0-4.785 1.723-9.953 4.594-13.398-1.244-3.158-1.053-9.858.383-12.633 3.828-.479 8.996 1.531 12.058 4.307 3.637-1.149 7.465-1.723 12.155-1.723s8.517.574 11.963 1.627c2.966-2.68 8.23-4.69 12.058-4.211 1.34 2.584 1.531 9.283.287 12.537 3.063 3.637 4.69 8.518 4.69 13.494 0 11.772-8.901 20.672-21.725 22.3 3.254 2.104 5.455 6.698 5.455 11.962v9.953c0 2.871 2.393 4.498 5.264 3.35C84.41 87.95 98 70.628 98 49.191 98 22.107 75.988 0 48.904 0 21.82 0 0 22.107 0 49.191c0 21.247 13.494 38.856 31.678 45.46 2.584.957 5.072-.766 5.072-3.35v-7.657c-1.34.574-3.062.957-4.594.957-6.316 0-10.048-3.445-12.728-9.857-1.053-2.584-2.201-4.115-4.402-4.402-1.149-.096-1.532-.574-1.532-1.149 0-1.148 1.914-2.01 3.828-2.01 2.776 0 5.168 1.723 7.657 5.264 1.914 2.776 3.923 4.02 6.316 4.02s3.924-.861 6.125-3.062c1.627-1.627 2.871-3.063 4.02-4.02Z"/></svg>GitHub</a>, a tool to track my daily progress and turn that data into a systematic process. I still run it myself, now with a fleet of agents.</p>
+    <p class="copy">That work helped me land what feels like a dream job as a backend engineer, working alongside some quietly brilliant minds. Recently, I’ve been building AI gateways and internal developer tools, from AI agents running in CI to batch processing pipelines for self-hosted inference.</p>
+  </section>
+  <section class="work">
+    <h2>Hobbies<span id="home-runner" aria-hidden="true"></span></h2>
+    <p class="copy">I started running while I was trading to let off the tension. I kept it up for my health, and started training for races for the fun and the challenge.</p>
+    <p class="copy">Outside of that, I tinker on real projects at home: 3D modeling my office, and running simple self-hosted deployments on my own Linux box.</p>
+  </section>
+  <p class="copy social">I don’t spend much time on social networks; when I scout, it’s <a class="lnk" href="https://x.com/hugodemenez" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewBox="0 0 1200 1227"><path d="M714.163 519.284 1160.89 0h-105.86L667.137 450.887 357.328 0H0l468.492 681.821L0 1226.37h105.866l409.625-476.152 327.181 476.152H1200L714.137 519.284h.026ZM569.165 687.828l-47.468-67.894L144.011 79.694h162.604l304.797 435.991 47.468 67.894 396.2 566.721H892.476L569.165 687.854v-.026Z"/></svg>@hugodemenez</a> for the latest in AI and design.</p>
+</main>
+<canvas id="runner" role="img" aria-label="A small paper figure running down the right edge as the page scrolls, leaving footsteps"></canvas>
+<script src="plane-model.js"></script>
+<script src="slicer-model.js"></script>
+<script src="runner-model.js"></script>
+<script>
+/* Shared native 2D-canvas 3D renderer (Anatomy paper style, orthographic).
+   Model: { v:[x,y,z...], f:[n,mat,part,idx...], e:[a,b,part...], ... }  world: x forward, y lateral, z up.
+   mats: 0 paper, 1 dark (shade0), 2 mid (one band darker), 3 ink, 4 cloth/accent.
+   Parts listed in model.spin = { part, pivot, axis } rotate about their own axis. */
+window.Paper3D = (() => {
+  const PAPER = {
+    light: { sh: ["#dcdcd9", "#e5e5e2", "#ededea", "#f4f4f1", "#ffffff"], ink: "#26262a", mid: "#8a8a8f", lo: "#b4b4b8", faint: "#d4d4d6", accent: "#e8743b" },
+    dark: { sh: ["#1c1c1c", "#232323", "#2a2a2a", "#313131", "#383838"], ink: "#d4d4d4", mid: "#7a7a7a", lo: "#4a4a4a", faint: "#3a3a3a", accent: "#f08a4b" },
+  };
+  const darkMQ = matchMedia("(prefers-color-scheme: dark)");
+  const palette = () => PAPER[darkMQ.matches ? "dark" : "light"];
+  const LA = 38 * Math.PI / 180, LIGHT = (() => { const l = [Math.cos(LA), 1.2, -Math.sin(LA)], n = Math.hypot(...l); return l.map((x) => x / n); })();
+  const band = (nx, ny, nz) => { const s = ny * LIGHT[0] + nz * LIGHT[1] + nx * LIGHT[2]; let t = 0; while (t < 4 && s >= BANDS[t]) t++; return t; };
+  const BANDS = [0, 0.2, 0.42, 0.62];
+
+  function unpack(M) {
+    const faces = [];
+    for (let i = 0; i < M.f.length;) { const n = M.f[i]; faces.push({ v: M.f.slice(i + 3, i + 3 + n), m: M.f[i + 1], p: M.f[i + 2] }); i += 3 + n; }
+    const feat = new Set();
+    for (let i = 0; i < M.e.length; i += 3) { const a = M.e[i], b = M.e[i + 1]; feat.add(Math.min(a, b) + "_" + Math.max(a, b)); }
+    return { faces, feat };
+  }
+
+  // Render a list of instances: [{ model, faces, feat, pos:[x,y,z], rot:[roll,pitch,yaw] (about x,y,z), spin: angle }]
+  function create(cv, opts = {}) {
+    const ctx = cv.getContext("2d");
+    const az = (opts.az ?? -52) * Math.PI / 180, el = (opts.el ?? 24) * Math.PI / 180;
+    const cam = [Math.cos(el) * Math.cos(az), Math.cos(el) * Math.sin(az), Math.sin(el)];
+    const right = [-Math.sin(az), Math.cos(az), 0];
+    const up = [-Math.sin(el) * Math.cos(az), -Math.sin(el) * Math.sin(az), Math.cos(el)];
+    const view = { W: 0, H: 0, dpr: 1, scale: 1, cam, right, up, ctx, cv };
+    view.resize = () => {
+      const r = cv.getBoundingClientRect(); view.W = r.width; view.H = r.height; view.dpr = Math.min(devicePixelRatio || 1, 2.5);
+      cv.width = Math.round(r.width * view.dpr); cv.height = Math.round(r.height * view.dpr);
+    };
+    return view;
+  }
+
+  // Project a world point to screen. origin: screen point of world 0.
+  function project(view, p, origin) {
+    const { right, up, scale } = view;
+    return [origin[0] + (p[0] * right[0] + p[1] * right[1] + p[2] * right[2]) * scale, origin[1] - (p[0] * up[0] + p[1] * up[1] + p[2] * up[2]) * scale];
+  }
+
+  function collect(view, inst, out) {
+    const M = inst.model, V = inst.v || M.v, NV = V.length / 3;
+    const [roll, pitch, yaw] = inst.rot || [0, 0, 0];
+    const cr = Math.cos(roll), sr = Math.sin(roll), cp = Math.cos(pitch), sp = Math.sin(pitch), cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const pos = inst.pos || [0, 0, 0], c = M.centre || [0, 0, 0];
+    const wx = new Float64Array(NV), wy = new Float64Array(NV), wz = new Float64Array(NV);
+    const spin = M.spin, sa = inst.spin || 0;
+    const spinV = spin ? inst.spinV : null;
+    for (let i = 0; i < NV; i++) {
+      let x = V[3 * i] - c[0], y = V[3 * i + 1] - c[1], z = V[3 * i + 2] - c[2], t;
+      if (spinV && spinV.has(i)) {
+        // rotate about spin axis (only x axis supported: nose axis)
+        const py = V[3 * i + 1] - spin.pivot[1], pz = V[3 * i + 2] - spin.pivot[2], cs = Math.cos(sa), sn = Math.sin(sa);
+        y = py * cs - pz * sn + spin.pivot[1] - c[1]; z = py * sn + pz * cs + spin.pivot[2] - c[2];
+      }
+      t = y * cr - z * sr; z = y * sr + z * cr; y = t;
+      t = x * cp + z * sp; z = -x * sp + z * cp; x = t;
+      t = x * cy - y * sy; y = x * sy + y * cy; x = t;
+      wx[i] = x + pos[0]; wy[i] = y + pos[1]; wz[i] = z + pos[2];
+    }
+    inst._w = [wx, wy, wz];
+    const P = palette(), { cam } = view;
+    for (const f of inst.faces) {
+      const v = f.v, a = v[0];
+      let nx = 0, ny = 0, nz = 0;
+      for (let i = 1; i < v.length - 1; i++) {
+        const b = v[i], d = v[i + 1];
+        const ux = wx[b] - wx[a], uy = wy[b] - wy[a], uz = wz[b] - wz[a], vx = wx[d] - wx[a], vy = wy[d] - wy[a], vz = wz[d] - wz[a];
+        nx += uy * vz - uz * vy; ny += uz * vx - ux * vz; nz += ux * vy - uy * vx;
+      }
+      const facing = nx * cam[0] + ny * cam[1] + nz * cam[2];
+      if (facing <= 0 && f.m !== 3) continue;
+      let depth = 0; for (const k of v) depth += wx[k] * cam[0] + wy[k] * cam[1] + wz[k] * cam[2]; depth /= v.length;
+      const nl = Math.hypot(nx, ny, nz) || 1, s = facing < 0 ? -1 : 1;
+      let col;
+      if (f.m === 1) col = P.mid; else if (f.m === 3) col = P.ink;
+      else { const b = band(s * nx / nl, s * ny / nl, s * nz / nl); col = f.m === 2 ? P.sh[Math.max(0, b - 1)] : P.sh[b]; }
+      out.push({ depth, f, col, inst });
+    }
+  }
+
+  function paint(view, items, origin, edgeAlpha = 0.8) {
+    const { ctx, dpr, scale } = view, P = palette();
+    items.sort((a, b) => a.depth - b.depth);
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    const S = new Map(); // screen coords cache per instance
+    const scr = (inst) => {
+      let s = S.get(inst); if (s) return s;
+      const [wx, wy, wz] = inst._w, n = wx.length, X = new Float64Array(n), Y = new Float64Array(n);
+      for (let i = 0; i < n; i++) { const q = project(view, [wx[i], wy[i], wz[i]], origin); X[i] = q[0]; Y[i] = q[1]; }
+      s = [X, Y]; S.set(inst, s); return s;
+    };
+    ctx.strokeStyle=P.ink; ctx.lineWidth=2.2;
+    for(const it of items){
+      const [X,Y]=scr(it.inst);ctx.beginPath();
+      for(const k of it.f.v)ctx.lineTo(X[k],Y[k]);
+      ctx.closePath();ctx.stroke();
+    }
+    for (const it of items) {
+      const [X, Y] = scr(it.inst), v = it.f.v;
+      ctx.beginPath(); ctx.moveTo(X[v[0]], Y[v[0]]);
+      for (let i = 1; i < v.length; i++) ctx.lineTo(X[v[i]], Y[v[i]]);
+      ctx.closePath(); ctx.fillStyle = it.col; ctx.fill();
+      // stroke the face itself thinly in its fill colour to hide hairline seams, then its feature edges
+      ctx.strokeStyle = it.col; ctx.lineWidth = 1; ctx.stroke();
+      ctx.strokeStyle = P.ink; ctx.globalAlpha = edgeAlpha; ctx.lineWidth = Math.max(0.65, scale * 0.38);
+      ctx.beginPath();
+      let any = false;
+      for (let i = 0; i < v.length; i++) {
+        const a = v[i], b = v[(i + 1) % v.length];
+        if (!it.inst.feat.has(Math.min(a, b) + "_" + Math.max(a, b))) continue;
+        ctx.moveTo(X[a], Y[a]); ctx.lineTo(X[b], Y[b]); any = true;
+      }
+      if (any) ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    return scr;
+  }
+
+  // Ordered assemblies of extruded profiles. Ink the union before filling facets.
+  function assembly(view,origin) {
+    const c=view.ctx,P=palette(), screen=p=>project(view,p,origin);
+    c.lineJoin=c.lineCap="round";
+    function path(points,closed) {
+      c.beginPath();
+      points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));
+      if(closed)c.closePath();
+    }
+    function line(points,color=P.ink,width=1) {
+      path(points.map(screen),false); c.strokeStyle=color;c.lineWidth=width;c.stroke();
+    }
+    function poly(points,color,width=1) {
+      path(points.map(screen),true);c.fillStyle=color;c.fill();
+      if(width){c.strokeStyle=P.ink;c.lineWidth=width;c.stroke();}
+    }
+    function solid(rings,tones) {
+      const faces=[], rows=rings.map(row=>row.map(screen));
+      function face(q,tone){
+        const [a,b,d]=q;
+        if((b[0]-a[0])*(d[1]-a[1])>(b[1]-a[1])*(d[0]-a[0]))return;
+        faces.push([q,tones[tone]]);
+        path(q,true);c.strokeStyle=P.ink;c.lineWidth=2.7;c.stroke();
+      }
+      face(rows[0].slice().reverse(),0);
+      rows.slice(1).forEach((row,k)=>row.forEach((p,i)=>{
+        const j=(i+1)%row.length, a=rows[k][i],b=rows[k][j];
+        const light=(a[0]-b[0]+b[1]-a[1])/(Math.hypot(a[0]-b[0],a[1]-b[1])||1);
+        face([a,b,row[j],p],light<-.8?0:light<0?1:light<.8?2:3);
+      }));
+      face(rows.at(-1),3);
+      for(const [q,color] of faces){
+        path(q,true);c.fillStyle=c.strokeStyle=color;c.lineWidth=1;c.fill();c.stroke();
+      }
+    }
+    return {line,poly,solid,P,screen};
+  }
+  return { assembly, create, unpack, collect, paint, project, palette, darkMQ };
+})();
+</script>
+<script>
+/* Plane: parked inline in the text right after "machines". Gentle idle hover and propeller spin. */
+(() => {
+const R = window.Paper3D, M = window.PLANE_MODEL, cv = document.getElementById("plane");
+if (!M || !cv) return;
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const view = R.create(cv, { az: -56, el: 19 }), ctx = view.ctx;
+const u = R.unpack(M);
+const spinV = new Set(); for (const f of u.faces) if (f.p === 1) for (const k of f.v) spinV.add(k);
+const inst = { model: M, faces: u.faces, feat: u.feat, spinV, rot: [0, 0, 0], spin: 0 };
+// Screen extent of the model at scale 1, to fit it into the inline canvas.
+const EXT = (() => {
+  const probe = { right: view.right, up: view.up, scale: 1 };
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (let i = 0; i < M.v.length; i += 3) {
+    const c = M.centre || [0, 0, 0];
+    const q = R.project(probe, [M.v[i] - c[0], M.v[i + 1] - c[1], M.v[i + 2] - c[2]], [0, 0]);
+    x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]);
+  }
+  return { w: x1 - x0, h: y1 - y0, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+})();
+let t0 = performance.now(), last = 0, propA = 0.6, frame = 0, visible = true;
+
+function fit() {
+  view.resize();
+  view.scale = Math.min(view.W / EXT.w, view.H / EXT.h) * 0.9;
+}
+
+function draw(t) {
+  const idle = still.matches ? 0 : 1;
+  const bob = idle * (1.2 * Math.sin(0.9 * t) + 0.6 * Math.sin(0.37 * t)) * view.scale * 0.9;
+  inst.rot = [idle * 2.2 * Math.PI / 180 * Math.sin(0.45 * t), idle * 1.0 * Math.PI / 180 * Math.cos(0.9 * t), 0];
+  inst.spin = propA;
+  ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0); ctx.clearRect(0, 0, view.W, view.H);
+  const items = []; R.collect(view, inst, items);
+  const origin = [view.W / 2 - EXT.cx * view.scale, view.H / 2 - EXT.cy * view.scale - bob];
+  R.paint(view, items, origin, 0.9);
+  const P = R.palette();
+  const rot = (p) => {
+    const c = M.centre || [0, 0, 0]; let [x, y, z] = [p[0] - c[0], p[1] - c[1], p[2] - c[2]], t2;
+    const [rl, pt, yw] = inst.rot, cr = Math.cos(rl), sr = Math.sin(rl), cp = Math.cos(pt), sp = Math.sin(pt), cy = Math.cos(yw), sy = Math.sin(yw);
+    t2 = y * cr - z * sr; z = y * sr + z * cr; y = t2;
+    t2 = x * cp + z * sp; z = -x * sp + z * cp; x = t2;
+    t2 = x * cy - y * sy; y = x * sy + y * cy; x = t2;
+    return [x, y, z];
+  };
+  const proj = (p) => R.project(view, rot(p), origin);
+  const pp = M.spin.pivot;
+  ctx.strokeStyle = P.faint; ctx.lineWidth = Math.max(0.5, view.scale * 0.35); ctx.beginPath();
+  for (let i = 0; i <= 48; i++) { const a = i / 48 * Math.PI * 2, q = proj([pp[0], pp[1] + Math.cos(a) * M.spin.r, pp[2] + Math.sin(a) * M.spin.r]); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
+  if (idle) { ctx.globalAlpha = .07; ctx.fillStyle = P.mid; ctx.fill(); ctx.globalAlpha = .55; ctx.stroke(); ctx.globalAlpha = 1; }
+  for (let i = 0; i < M.x.length; i += 7) {
+    const a = proj(M.x.slice(i, i + 3)), b = proj(M.x.slice(i + 3, i + 6));
+    ctx.strokeStyle = [P.ink, P.mid, P.lo, P.faint][M.x[i + 6]]; ctx.lineWidth = Math.max(0.4, view.scale * 0.3);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+  }
+  for (let i = 0; i < M.d.length; i += 5) {
+    const q = proj(M.d.slice(i, i + 3));
+    ctx.fillStyle = M.d[i + 4] === 4 ? P.sh[4] : M.d[i + 4] === 0 ? P.sh[4] : P.mid;
+    ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(0.6, M.d[i + 3] * view.scale), 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+function render(now) {
+  frame = 0;
+  const t = (now - t0) / 1000, dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60; last = now;
+  propA += dt * 23;
+  draw(t);
+  if (visible) frame = requestAnimationFrame(render);
+}
+const kick = () => { if (!frame && visible && !still.matches) { last = 0; frame = requestAnimationFrame(render); } };
+const redraw = () => { if (!frame) draw((performance.now() - t0) / 1000); };
+
+new IntersectionObserver(([e]) => {
+  visible = e.isIntersecting;
+  if (visible) kick(); else if (frame) { cancelAnimationFrame(frame); frame = 0; }
+}).observe(cv);
+new ResizeObserver(() => { fit(); redraw(); }).observe(cv);
+R.darkMQ.addEventListener("change", redraw);
+still.addEventListener("change", () => { if (still.matches) { cancelAnimationFrame(frame); frame = 0; redraw(); } else kick(); });
+fit();
+if (still.matches) draw(0); else kick();
+})();
+</script>
+
+<script>
+/* Scrollbar runner: scrolling gives the paper figure inertia along the right edge.
+   He is rotated 90° so his feet stay planted on the right edge. Orange footsteps fade.
+   On load he runs from the bottom of the track to the top, accelerating into a sprint, then slowing. */
+(() => {
+const R=window.Paper3D, cv=document.getElementById("runner");
+const view=R.create(cv,{az:-90,el:10}), ctx=view.ctx;
+const still=matchMedia("(prefers-reduced-motion: reduce)");
+const prints=[], legs=[{},{}];
+let state=0, time=0, phase=.93;
+let frame=0,last=0,visible=true;
+const speed={v:0,rate:0}, fold={v:0,rate:0};
+function spring(q,goal,w,dt){
+  const decay=Math.exp(-w*dt), delta=q.v-goal, tmp=(q.rate+w*delta)*dt;
+  q.v=goal+(delta+tmp)*decay;
+  q.rate=(q.rate-w*tmp)*decay;
+}
+const clamp=t=>Math.max(0,Math.min(1,t));
+const smooth=t=>t*t*(3-2*t);
+function gait(){
+  const v=Math.min(5.4,speed.v), a=clamp((v-2.25)/.99), b=clamp((v-3.24)/2.16);
+  // Distance per complete stride in cm. Shorten steps as cadence winds down.
+  const power=smooth(clamp(v/1.35));
+  // A planted walking foot must finish its longer contact before a sprint
+  // can use the full stride, even after a sudden scroll impulse.
+  const longest=Math.max(...legs.map((leg,i)=>
+    (phase+i*.5)%1<leg.beta?leg.beta:0));
+  const stride=54+66*clamp(v/2.25)+100*a+194*b;
+  const beta=.61-.245*a-.15*b;
+  return {beta,stride,power,advance:Math.min(stride,80/longest)};
+}
+// Ground line in local coords: ly = ground maps to screenX = ground, just inside the right edge.
+const EDGE=2;
+function groundOf(){return view.W-EDGE;}
+
+// Cached layout. Refreshed only on resize / theme change, never inside the frame loop.
+let W=0, H=0, topPad=52, bottomPad=60, maxScroll=0, lineColor="#e4e4e1";
+let x=null, dir=1;             // local x; screenY = H - x. dir=-1 runs down the page, dir=+1 runs up.
+let vel=0;                    // signed local velocity, px/s. Positive moves up the page.
+let pendingDy=0, lastScrollY=scrollY, scrollSeen=false;
+let intro=false, introT=0, peak=0, hard=false, restFor=0, stoppedFor=0, parked=true;
+const FRICTION=2.0;           // coast: velocity halves every ~0.35 s, stops after ~1.2 s
+const GAIN=0.55;              // px/s of runner velocity per px of page scroll
+const END_BRAKE=3.2;          // near an end, |vel| is limited to END_BRAKE * distance to the end
+const unit=()=>100*view.scale; // px/s per unit of speed.v
+const maxSpeed=()=>5.4*unit();
+const xTop=()=>H-topPad;      // local x at the top of the track
+const xBottom=()=>bottomPad;  // local x at the bottom of the track
+
+function readTheme(){
+  const cs=getComputedStyle(document.documentElement);
+  lineColor=cs.getPropertyValue("--line").trim()||R.palette().faint;
+}
+function measure(){
+  const oldH=H;
+  view.resize();
+  const dpr=Math.min(devicePixelRatio||1,2);
+  if(view.dpr!==dpr){
+    view.dpr=dpr;
+    cv.width=Math.round(view.W*dpr);cv.height=Math.round(view.H*dpr);
+  }
+  view.scale=innerWidth<640?.21:.235;
+  W=view.W;H=view.H;
+  topPad=Math.min(52,H*.12);bottomPad=Math.min(60,H*.12);
+  maxScroll=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+  readTheme();
+  return oldH;
+}
+function progressX(){
+  const p=maxScroll>0?clamp(scrollY/maxScroll):0;
+  return xTop()-p*(xTop()-xBottom());
+}
+function stand(){
+  legs.forEach((leg,i)=>{leg.x=x+dir*view.scale*(i?10:-5);leg.held=true;leg.stamped=true;leg.off=0;leg.beta=.61;});
+  parked=true;
+}
+function release(){
+  phase=.58;
+  for(const leg of legs){leg.held=false;leg.off=dir*(leg.x-x)/view.scale;}
+  parked=false;
+}
+function landing(i,stride,beta){
+  const settle=state===3?1-smooth(clamp((speed.v-.3)/1.2)):0;
+  return stride*beta*.39*(1-settle)+(i?10:-5)*settle;
+}
+// A small fixed sprite can leave the strip without resizing the track.
+// Safari may override viewport scaling limits for multi-touch gestures.
+document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
+const home=document.getElementById("home-runner"), sprite=document.createElement("canvas");
+sprite.style.cssText="position:fixed;left:0;top:0;width:80px;height:80px;pointer-events:none;z-index:11";
+sprite.hidden=true;
+sprite.setAttribute("aria-hidden","true");
+document.body.append(sprite);
+const pen=sprite.getContext("2d");
+let jump="edge", elapsed=0, anchorX, anchorY, size, wall, origin, down;
+const scene=document.createElement("canvas"), brush=scene.getContext("2d");
+scene.style.cssText="position:absolute;left:0;bottom:-3px;height:48px;pointer-events:none";
+home.append(scene);
+let inView=true, activity="jog", age=0, duration=0, clock=0, stridePhase=0, current, departure;
+// Mirrored stage: the CRT desk sits on the left beside "Hobbies", the stool just right of it,
+// and the landing / jogging / stretching spot is on the right, past the stool.
+const SCENE_UNITS=740, startX=630, deskX=210;
+function enter(name){
+  activity=name;
+  age=0;
+  duration=({jog:5+Math.random()*4,stretch:3+Math.random()*2,walk:3.8,
+    sit:1.15,type:6+Math.random()*7,stand:1.1,turn:.54,returnWalk:3.8,face:.54})[name];
+}
+function advanceScene(dt){
+  if(still.matches)return;
+  clock+=dt;
+  age+=dt;
+  if(age>=duration){
+    const next={jog:"stretch",stretch:Math.random()<.77?"walk":"jog",walk:"sit",
+      sit:"type",type:"stand",stand:"turn",turn:"returnWalk",returnWalk:"face",
+      face:["stretch","jog","walk"][Math.floor(Math.random()*3)]};
+    enter(next[activity]);
+  }
+  if(activity==="jog")stridePhase+=dt*1.48*smooth(clamp(Math.min(age,duration-age)/.85));
+}
+function hobbyPose(){
+  const name=still.matches?"idle":activity, t=age/duration;
+  const walking=name==="walk"||name==="returnWalk", running=name==="jog";
+  const seat=name==="type"?1:name==="sit"?smooth(t):name==="stand"?1-smooth(t):0;
+  // Faces left (-1) while jogging, walking to the desk, sitting and typing; turns right to walk back.
+  const facing=name==="returnWalk"?1:name==="turn"?-Math.cos(Math.PI*t):name==="face"?Math.cos(Math.PI*t):-1;
+  const envelope=smooth(clamp(Math.min(age,duration-age)/.85));
+  const power=walking?smooth(clamp(Math.min(t,1-t)*10)):running?envelope:0;
+  // Ease the first and last half step, using the same clock for body and contacts.
+  const travel=(t<.1?5*t*t:t>.9?.9-5*(1-t)**2:t-.05)/.9;
+  const distance=420*travel, cycles=3.9*travel;
+  const position=walking?(name==="walk"?startX-distance:deskX+distance):
+    ["sit","type","stand","turn"].includes(name)?deskX:startX;
+  const beta=walking?.6:.365, phase=walking?cycles+.6:stridePhase;
+  const feet=[-5,10].map((neutral,i)=>{
+    const p=(phase+i*.5)%1, u=clamp((p-beta)/(1-beta));
+    const arc=Math.sin(Math.PI*u);
+    let x=neutral;
+    if(walking){
+      // Each shoe stays at a fixed ground coordinate between successive swings.
+      const k=Math.floor(cycles-i*.5), swing=k+i*.5;
+      const plant=n=>n<0?neutral:n>=3?420+neutral:(n+i*.5+.7)*420/3.9;
+      x=plant(k-1)+(plant(k)-plant(k-1))*smooth(clamp((cycles-swing)/.4))-distance;
+    }else if(running){
+      const offset=220*(beta/2-p+smooth(u));
+      x+=(offset-neutral)*power;
+    }
+    return {p,u,x,z:arc*power*(walking?7:19+16*(1-u)),power};
+  });
+  return {position,facing,phase,time:clock,beta,feet,effort:running?.99/3.15:0,
+    seat,typing:+(name==="type"),stretch:name==="stretch"?envelope:0,rest:0,idle:still.matches?0:1,recovery:0};
+}
+// Spread the shoulders in projection through a turn, retaining the paper profile.
+function facingView(local,facing){
+  const front=Math.sqrt(Math.max(0,1-facing*facing));
+  return {...local,right:[Math.sign(facing||1)*(.55+.45*Math.abs(facing)),front,0]};
+}
+function drawScene(){
+  const d=view.dpr;
+  brush.setTransform(d,0,0,d,0,45*d);
+  brush.clearRect(0,-45,scene.width/d,48);
+  brush.scale(.5,.5);
+  const local={...view,ctx:brush,scale:size*2};
+  const here=jump==="inline";
+  current=here?hobbyPose():null;
+  // Mirror the desk about its own origin: monitor on the left, screen and keyboard facing right, stool to the right.
+  brush.save();
+  brush.translate(deskX*size*2,0);brush.scale(-1,1);
+  window.HOBBY_DESK(R.assembly({...local},[0,0]),still.matches?0:clock,current?.typing);
+  brush.restore();
+  if(here){
+    brush.translate(current.position*size*2,0);
+    window.RUNNER_MODEL(R.assembly(facingView(local,current.facing),[0,0]),current);
+  }
+  window.__hobbyState={state:here?(still.matches?"idle":activity):jump,
+    x:here?(current.position+34*current.seat)*size:null,age,facing:current?.facing,inView};
+}
+function locate(){
+  const r=home.getBoundingClientRect();
+  size=Math.max(0,Math.min(.18,(wall-W-r.left-3)/700));
+  anchorX=r.left+(jump==="return"?departure.position:startX)*size;
+  anchorY=r.top+scrollY-85*size;
+}
+function dock(){
+  jump="inline";
+  sprite.hidden=true;
+  clock=stridePhase=0;
+  enter(Math.random()<.65?"jog":"walk");
+}
+function edge(){
+  jump="edge";sprite.hidden=true;drawScene();
+  x=progressX();vel=pendingDy=speed.v=0;
+  stand();
+}
+function back(){
+  if(still.matches){edge();draw();return;}
+  locate();
+  departure=current;
+  anchorX+=(departure.position-startX)*size;
+  sprite.hidden=false;
+  origin=anchorY-scrollY;
+  speed.v=fold.v=fold.rate=peak=restFor=0;
+  hard=false;state=2;
+  stand();
+  document.body.append(sprite);
+  sprite.style.position="fixed";
+  elapsed=0;jump="return";drawScene();drawAway();start();
+}
+function launch(){
+  locate();
+  document.body.append(sprite);sprite.style.position="fixed";
+  intro=false;vel=pendingDy=0;
+  elapsed=0;jump=still.matches?"inline":"flight";
+  sprite.hidden=false;
+  const y=anchorY-scrollY;
+  if(y<36||y>H-100)
+    scrollTo({top:anchorY-H*.4,behavior:still.matches?"instant":"smooth"});
+  if(still.matches){dock();draw();}
+}
+function hit(e){
+  if(e.target.closest("a"))return false;
+  if(jump==="inline")locate();
+  const dx=e.clientX, dy=e.clientY;
+  if(jump==="inline")return Math.abs(dx-anchorX+startX*size-window.__hobbyState.x)<18 && Math.abs(dy-anchorY+scrollY)<22;
+  return jump==="edge" && dx>=wall-EDGE-190*view.scale && Math.abs(dy-H+x)<24;
+}
+document.addEventListener("pointerdown",e=>{
+  down=e.isPrimary && e.button===0 && hit(e)?e:null;
+},{passive:true});
+document.addEventListener("pointermove",e=>{
+  if(down && e.pointerId===down.pointerId && Math.hypot(e.clientX-down.clientX,e.clientY-down.clientY)>9)down=null;
+},{passive:true});
+document.addEventListener("pointercancel",()=>{down=null;},{passive:true});
+document.addEventListener("pointerup",e=>{
+  const a=down;down=null;
+  if(!a||a.pointerId!==e.pointerId||e.target.closest("a")||
+     e.timeStamp-a.timeStamp>350||Math.hypot(e.clientX-a.clientX,e.clientY-a.clientY)>9)return;
+  if(jump==="edge")launch();
+  else if(jump==="inline")back();
+},{passive:true});
+
+function drawAway(){
+  const returning=jump==="return";
+  const duration=returning?.54:.72;
+  const t=jump==="inline"?1:clamp((elapsed-.12)/duration);
+  const air=Math.sin(Math.PI*t);
+  const bend=jump==="inline"?0:elapsed<.12?Math.sin(Math.PI*elapsed/.12):
+    Math.sin(Math.PI*clamp((elapsed-.12-duration)/.2));
+  const mix=smooth(returning?1-t:t);
+  const scale=view.scale+(size-view.scale)*mix;
+  const left=wall-EDGE-85*view.scale;
+  const px=left+(anchorX-left)*mix;
+  const startY=H-(returning?progressX():x);
+  // Keep the destination on screen while native smooth scrolling catches up.
+  const endY=returning?origin:jump==="inline"?anchorY-scrollY:
+    Math.max(26,Math.min(H-26,anchorY-scrollY));
+  const lift=4*t*(1-t)*Math.min(135,H*.21);
+  const baseline=startY+(endY-startY)*mix;
+  const py=baseline-Math.min(lift,Math.max(0,baseline-25)*4*t*(1-t));
+  if(jump!=="inline")sprite.style.transform="translate3d("+(px-40)+"px,"+(py-40)+"px,0)";
+  pen.setTransform(view.dpr,0,0,view.dpr,0,0);
+  pen.clearRect(0,0,80,80);
+  pen.translate(40,40);
+  pen.rotate(-Math.PI/2*(1-smooth(clamp(mix*1.6))));
+  pen.translate(0,85*scale);
+  const blend=returning?1-smooth(clamp(elapsed/.18)):0;
+  const facing=returning?departure.facing:1;
+  pen.scale(.5,.5);
+  const heading=dir+(facing-dir)*smooth(clamp(mix*2));
+  const pose=edgePose();
+  const weight=1-smooth(clamp(mix*3));
+  const feet=pose.feet.map((foot,i)=>({
+    ...foot,x:(i?10:-5)*(1-weight)+foot.x*weight,z:foot.z*weight,power:foot.power*weight
+  }));
+  const paper=R.assembly(facingView({...view,ctx:pen,scale:scale*2},heading),[0,0]);
+  if(blend){
+    feet.forEach((f,i)=>{
+      const from=departure.feet[i];
+      f.x+=(from.x-f.x)*blend;
+      f.z+=from.z*blend;
+      f.power=from.power*blend;
+      f.p=from.p;f.u=from.u;
+    });
+    Object.assign(pose,departure,{seat:departure.seat*blend,stretch:departure.stretch*blend});
+  }
+  window.RUNNER_MODEL(paper,{...pose,feet,rest:fold.v*weight,air,bend,
+    idle:still.matches?0:mix});
+}
+function draw(){
+  if(!W||!H)return;
+  const {dpr,scale}=view;
+  const ground=groundOf();
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const P=R.palette();
+  // Hairline track just inside the right edge.
+  ctx.strokeStyle=lineColor;
+  ctx.globalAlpha=.9;ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(W-.5,0);ctx.lineTo(W-.5,H);ctx.stroke();
+  ctx.globalAlpha=1;
+  // Local frame: screenX = ly, screenY = H - lx.
+  ctx.translate(0,H);ctx.rotate(-Math.PI/2);
+  ctx.fillStyle=P.accent;
+  for(const f of prints){
+    ctx.globalAlpha=.95*(1-(time-f.t)/3);
+    for(const [offset,length] of [[10,8],[-4,4]]){
+      ctx.beginPath();
+      ctx.ellipse(f.x+offset*scale*f.dir,ground+f.side*.5,length*scale,.85,0,0,2*Math.PI);
+      ctx.fill();
+    }
+  }
+  ctx.globalAlpha=1;
+  if(jump==="inline"){drawScene();return;}
+  if(window.__hobbyState)window.__hobbyState.state=jump;
+  if(jump!=="edge"){drawAway();return;}
+  ctx.translate(x,ground);ctx.scale(dir*.5,.5);
+  window.RUNNER_MODEL(R.assembly({...view,scale:scale*2},[0,0]),edgePose());
+}
+function edgePose(){
+  const {stride,power,beta:target}=gait(), scale=view.scale;
+  const feet=legs.map((leg,i)=>{
+    const beta=leg.beta;
+    const p=(phase+i*.5)%1, u=leg.held?0:clamp((p-beta)/(1-beta));
+    const arc=Math.sin(Math.PI*u), h=smooth(u);
+    const start=leg.off, end=landing(i,stride,target);
+    const local=u?start+(end-start)*h-stride*(1-beta)*u*(1-u)*(1-2*u)
+      :dir*(leg.x-x)/scale;
+    const effort=clamp((speed.v-2.25)/3.15);
+    const running=clamp(effort*3.15/.99);
+    const clearance=power*arc*(7+12*running+17*effort+ (1-u)*(16*running+22*effort));
+    const settle=smooth(clamp((1.05-speed.v)/.85));
+    return {p,u,beta,x:local*(1-settle)+(i?10:-5)*settle,z:clearance,power:leg.held?0:power};
+  });
+  return {phase,time,effort:clamp((speed.v-2.25)/3.15),rest:fold.v,
+    feet,beta:target,recovery:restFor};
+}
+
+// Intro: speed profile over normalized time, slow -> jog -> sprint -> slow -> stop.
+function introSpeed(u){
+  if(u<.34)return 5.4*smooth(u/.34);
+  if(u<.62)return 5.4;
+  return 5.4*(1-smooth((u-.62)/.38));
+}
+let introDur=8, introScale=1;
+function planIntro(){
+  // Integrate the profile so the distance covered equals the track length.
+  const N=400;let sum=0;
+  for(let i=0;i<N;i++)sum+=introSpeed((i+.5)/N)/N;
+  const track=Math.max(1,xTop()-xBottom());
+  introDur=Math.max(4,Math.min(11,track/(sum*unit())));
+  introScale=track/(sum*unit()*introDur);
+}
+
+function step(dt){
+  time+=dt;
+  const top=xTop(), bottom=xBottom(), vmax=maxSpeed();
+  const dy=pendingDy;pendingDy=0;
+  if(intro && dy!==0)intro=false;           // user scroll hands off with current position and velocity
+  if(intro){
+    introT+=dt;
+    const u=Math.min(1,introT/introDur);
+    vel=introSpeed(u)*introScale*unit();
+    if(u>=1 || x>=top-.3){intro=false;vel=0;if(x>top)x=top;}
+  }else{
+    if(dy!==0)vel+=-dy*GAIN;                 // scrolling down pushes him down (negative local velocity)
+    vel*=Math.exp(-FRICTION*dt);
+    if(vel>vmax)vel=vmax;else if(vel<-vmax)vel=-vmax;
+    // Soft brake into the ends of the track: no bounce, no overshoot.
+    if(vel>0)vel=Math.min(vel,Math.max(0,top-x)*END_BRAKE);
+    if(vel<0)vel=Math.max(vel,-Math.max(0,x-bottom)*END_BRAKE);
+  }
+  let dx=vel*dt;
+  if(x+dx>top){dx=top-x;vel=0;}
+  if(x+dx<bottom){dx=bottom-x;vel=0;}
+  x+=dx;
+
+  const vAbs=Math.abs(vel)/unit();
+  const moving=Math.abs(vel)>unit()*.35;
+  if(moving){
+    const nd=vel>0?1:-1;
+    if(nd!==dir){
+      dir=nd;
+      for(const leg of legs)leg.off=-leg.off;
+    }
+    if(parked)release();
+    if(state===3 && fold.v<.2)state=0;
+    stoppedFor=0;
+    speed.v+=(vAbs-speed.v)*(1-Math.exp(-dt*17));
+    peak=Math.max(peak,speed.v);
+    const {beta,stride,advance}=gait();
+    const before=phase;
+    const stepPhase=Math.abs(dx)/(advance*view.scale);
+    phase=(phase+stepPhase)%1;
+    legs.forEach((leg,i)=>{
+      if(leg.held)return;
+      const p0=(before+i*.5)%1, p=(phase+i*.5)%1;
+      if(p<p0){
+        // Foot strike: place the foot a landing offset ahead of where the body is now.
+        const frac=stepPhase?((1-p0)/stepPhase):0;
+        leg.x=x-dx*(1-frac)+dir*view.scale*landing(i,stride,beta);
+        leg.beta=beta;leg.stamped=false;
+      }
+      if(p<leg.beta)leg.off=dir*(leg.x-x)/view.scale;
+      else if(p0<leg.beta)leg.off=dir*(leg.x-x+dx*(p-leg.beta)/stepPhase)/view.scale;
+      if(!leg.stamped && p>=beta/2){
+        leg.stamped=true;
+        if(speed.v>1)prints.push({x:leg.x,dir,side:i?1:-1,t:time});
+      }
+    });
+    state=speed.v<2.75?2:speed.v<4.3?0:1;
+    spring(fold,0,10,dt);
+  }else{
+
+    speed.v+=(0-speed.v)*(1-Math.exp(-dt*10));
+    if(speed.v<.05)speed.v=0;
+    stoppedFor+=dt;
+    if(peak>=3.0)hard=true;
+    if(!parked && speed.v<.6){
+      if(hard){state=3;restFor=0;}
+      // keep feet planted until he settles, then stand
+    }
+    if(state===3){
+      restFor+=dt;
+      const tired=restFor<3.2;
+      if(!tired){state=2;hard=false;peak=0;}
+      spring(fold,tired?(parked?1:.55):0,8,dt);
+    }else spring(fold,0,8,dt);
+    if(!parked && speed.v<.25){stand();if(!hard)peak=0;}
+    if(parked && stoppedFor>0.2 && !hard)peak=0;
+  }
+}
+function tick(now){
+  frame=0;
+  const dt=last?Math.min(.033,(now-last)/1000):0;last=now;
+  if(jump!=="edge"){
+    elapsed+=dt;time+=dt;
+    if(jump==="inline"&&inView)advanceScene(dt);
+    if(jump==="flight"&&elapsed>=1.04){locate();dock();}
+    if(jump==="return"&&elapsed>=.86)edge();
+  }else if(dt>0){
+    const n=Math.max(1,Math.ceil(dt/(1/120)));
+    for(let i=0;i<n;i++)step(dt/n);
+  }
+  while(prints.length && time-prints[0].t>=3)prints.shift();
+  draw();
+  start();
+}
+function start(){if(visible&&!still.matches&&!frame&&(jump!=="inline"||inView))frame=requestAnimationFrame(tick);}
+function placeStill(){
+  intro=false;vel=0;x=progressX();speed.v=0;
+  fold.v=0;
+  stand();draw();
+}
+function onResize(){
+  const oldH=measure();
+  wall=cv.getBoundingClientRect().right;
+  sprite.width=sprite.height=Math.round(80*view.dpr);
+  locate();
+  scene.style.width=Math.ceil(SCENE_UNITS*size)+"px";
+  scene.width=Math.ceil(Math.ceil(SCENE_UNITS*size)*view.dpr);
+  scene.height=Math.ceil(48*view.dpr);
+  if(still.matches){
+    if(jump==="return")edge();
+    if(jump==="flight")dock();
+  }
+  if(x===null){
+    dir=1;
+    const doIntro=!still.matches;
+    x=doIntro?xBottom():progressX();
+    vel=0;stand();
+    if(doIntro){intro=true;introT=0;planIntro();release();}
+  }else if(oldH && oldH!==H){
+    // Keep his place on screen when the viewport height changes (iOS toolbar), never snap.
+    x+=H-oldH;
+    for(const f of prints)f.x+=H-oldH;
+    for(const l of legs)l.x+=H-oldH;
+    x=Math.max(xBottom(),Math.min(xTop(),x));
+  }
+  drawScene();
+  lastScrollY=scrollY;
+  if(still.matches){placeStill();return;}
+  draw();start();
+}
+addEventListener("scroll",()=>{
+  const y=Math.max(0,Math.min(maxScroll,scrollY));
+  const dy=y-lastScrollY;lastScrollY=y;
+  if(jump!=="edge")return;
+  if(still.matches){placeStill();return;}
+  if(!scrollSeen){scrollSeen=true;if(Math.abs(dy)>innerHeight*1.5)return;}
+  if(Math.abs(dy)<.5)return;
+  pendingDy+=dy;
+  start();
+},{passive:true});
+addEventListener("load",()=>{maxScroll=Math.max(0,document.documentElement.scrollHeight-innerHeight);});
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)start();}).observe(cv);
+new IntersectionObserver(([e])=>{
+  inView=e.isIntersecting;
+  if(window.__hobbyState)window.__hobbyState.inView=inView;
+  if(inView&&jump==="inline"){last=0;start();}
+}).observe(home.parentElement);
+new ResizeObserver(onResize).observe(cv);
+addEventListener("resize",onResize);
+R.darkMQ.addEventListener("change",()=>{readTheme();drawScene();draw();});
+still.addEventListener("change",onResize);
+document.addEventListener("visibilitychange",()=>{last=0;});
+onResize();
+})();
+</script>
+</body>
+</html>
