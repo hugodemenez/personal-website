@@ -48,21 +48,23 @@ h1.is-writing .sig path{animation:sig-ink var(--t,.3s) cubic-bezier(.33,.1,.2,1)
 #runner{display:block;position:fixed;top:0;right:0;width:56px;height:100vh;height:100dvh;pointer-events:none;background:transparent;z-index:10}
 .iso{--anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;--anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;--anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;--anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;--anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;--anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;--anatomy-red:#b42332;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;--anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);--anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;}@media (prefers-color-scheme:light){.iso{--anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;--anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;--anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;--anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;--anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;--anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;--anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;--anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;}}.fw{cursor:pointer;touch-action:pan-y;outline:none}.fw:focus-visible{outline:1px solid var(--line);outline-offset:6px}
 @media (min-width:640px){main{padding:5.5rem 1.5rem 4rem}.work{margin-top:4.5rem}}
-.berkel-sheet{--sheet-fade:0;border:0;padding:0;margin:0;background:var(--bg);color:var(--fg);width:100%;max-width:none;max-height:92dvh;position:fixed;inset:auto 0 0 0;border-radius:16px 16px 0 0;box-shadow:none;transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,0,1)}
+.berkel-sheet{--sheet-fade:0;--sheet-pad:1.25rem;border:0;padding:0;margin:0;background:var(--bg);color:var(--fg);width:100%;max-width:none;max-height:92dvh;position:fixed;inset:auto 0 0 0;border-radius:16px 16px 0 0;box-shadow:none;transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,0,1)}
 .berkel-sheet.is-open{transform:translateY(0)}
 .berkel-sheet.is-dragging{transition:none}
 .berkel-sheet::backdrop{background:rgb(20 20 20 / calc(.28 * (1 - var(--sheet-fade))));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .32s cubic-bezier(.32,.72,0,1)}
 .berkel-sheet.is-dragging::backdrop{transition:none}
 @media (prefers-color-scheme:dark){.berkel-sheet::backdrop{background:rgb(0 0 0 / calc(.46 * (1 - var(--sheet-fade))))}}
-.berkel-sheet-inner{display:flex;flex-direction:column;max-height:92dvh;overflow:hidden;padding:0 1.25rem calc(1.25rem + env(safe-area-inset-bottom))}
-.berkel-grab{display:flex;justify-content:center;padding:.55rem 0 .15rem;touch-action:none;cursor:grab}
+.berkel-sheet-inner{display:flex;flex-direction:column;max-height:92dvh;overflow:hidden;padding:0 0 calc(1.25rem + env(safe-area-inset-bottom))}
+.berkel-grab{display:flex;justify-content:center;padding:.55rem var(--sheet-pad) .15rem;touch-action:none;cursor:grab}
 .berkel-grab span{display:block;width:2.25rem;height:.28rem;border-radius:99px;background:var(--line)}
-.berkel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:.35rem 0 .85rem;touch-action:none}
+.berkel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:.35rem var(--sheet-pad) .85rem;touch-action:none}
 .berkel-head h2{font-size:1.5rem;letter-spacing:-.03em}
 .berkel-sub{margin:.15rem 0 0;color:var(--muted);font-size:.875rem}
-.berkel-close{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:1.35rem;line-height:1;padding:.35rem .2rem;cursor:pointer;touch-action:manipulation}
+.berkel-close{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:1.35rem;line-height:1;padding:.35rem .2rem;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none}
+.berkel-close:focus{outline:none}
 .berkel-close:hover,.berkel-close:focus-visible{color:var(--fg)}
-.berkel-body{flex:1;min-height:0;overflow:auto;padding-bottom:.25rem;-webkit-overflow-scrolling:touch}
+.berkel-close:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.berkel-body{flex:1;min-height:0;overflow:auto;padding:0 var(--sheet-pad) .25rem;-webkit-overflow-scrolling:touch}
 .berkel-body p{margin:.75rem 0 0;color:var(--muted);line-height:1.625}
 .berkel-gallery{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:1.1rem;padding-bottom:.2rem;-webkit-overflow-scrolling:touch}
 .berkel-gallery figure{flex:0 0 78%;margin:0;scroll-snap-align:start}
@@ -77,9 +79,9 @@ h1.is-writing .sig path{animation:sig-ink var(--t,.3s) cubic-bezier(.33,.1,.2,1)
 .berkel-prices .meta{display:block;font-size:.75rem}
 .berkel-more{margin:1rem 0 0}
 @media (min-width:640px){
-.berkel-sheet{inset:auto;left:50%;top:50%;bottom:auto;width:min(560px,calc(100vw - 2rem));max-width:560px;max-height:86vh;border-radius:16px;transform:translate(-50%,calc(-50% + 10px));opacity:0;transition:transform .28s cubic-bezier(.32,.72,0,1),opacity .28s cubic-bezier(.32,.72,0,1)}
+.berkel-sheet{--sheet-pad:1.35rem;inset:auto;left:50%;top:50%;bottom:auto;width:min(560px,calc(100vw - 2rem));max-width:560px;max-height:86vh;border-radius:16px;transform:translate(-50%,calc(-50% + 10px));opacity:0;transition:transform .28s cubic-bezier(.32,.72,0,1),opacity .28s cubic-bezier(.32,.72,0,1)}
 .berkel-sheet.is-open{transform:translate(-50%,-50%);opacity:1}
-.berkel-sheet-inner{max-height:86vh;padding:1.15rem 1.35rem 1.35rem}
+.berkel-sheet-inner{max-height:86vh;padding:1.15rem 0 1.35rem}
 .berkel-grab{display:none}
 .berkel-head{padding-top:0;touch-action:auto}
 .berkel-gallery figure{flex-basis:72%}
