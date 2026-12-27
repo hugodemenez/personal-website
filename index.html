@@ -24,18 +24,20 @@ html,body{touch-action:manipulation}
 #home-runner{display:inline-block;position:relative;width:0;height:0;vertical-align:baseline}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:44rem;margin:0 auto;padding:3.5rem 3.75rem 4rem 1.25rem}
+main{max-width:44rem;margin:0 auto;padding:3.5rem 1.25rem 4rem}
 header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1.5rem;margin-bottom:3.5rem}
 h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:400;color:var(--fg);margin:0}
 h1{line-height:0}
 h2{font-size:1.875rem;letter-spacing:-.035em}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.sig{display:block;width:min(100%,16.5rem);height:auto;overflow:visible;color:var(--fg)}
-.sig path{fill:none;stroke:currentColor;stroke-width:8.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;animation:sig-ink var(--t,.3s) cubic-bezier(.33,.1,.2,1) var(--s,0s) both}
+h1.sig-host{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.sig{display:block;width:min(100%,13.178rem);height:auto;overflow:visible;color:var(--fg)}
+.sig path{fill:none;stroke:currentColor;stroke-width:8.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+h1.is-writing .sig path{animation:sig-ink var(--t,.3s) cubic-bezier(.33,.1,.2,1) var(--s,0s) both}
 @keyframes sig-ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@media (min-width:640px){.sig{width:20.75rem}}
-@media (prefers-reduced-motion:reduce){.sig path{animation:none;stroke-dashoffset:0}}
-.fw{margin-top:1.5rem;position:relative}#slicer{display:block;width:100%;aspect-ratio:640/460;height:auto}
+@media (min-width:640px){.sig{width:16.573rem}}
+@media (prefers-reduced-motion:reduce){.sig path,h1.is-writing .sig path{animation:none;stroke-dashoffset:0}}
+.fw{margin-top:1.5rem;position:relative}#slicer{display:block;width:100%;aspect-ratio:1.12;height:auto;touch-action:pan-y;cursor:pointer}
 #plane{display:inline-block;width:3.1em;height:1.3em;vertical-align:-.32em;margin:0 .12em;pointer-events:none}.copy{margin:0;color:var(--muted);line-height:1.625}.why p{margin-top:.75rem}.work{margin-top:3.5rem}.work p{margin-top:.75rem}.social{margin-top:2.5rem}.lnk{display:inline-flex;align-items:center;gap:.25rem;vertical-align:baseline;font-weight:500;color:var(--fg);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;transition:color .15s}.lnk:hover,.lnk:focus-visible{color:var(--accent,#c2410c)}.lnk svg{width:.75rem;height:.75rem;flex:none;fill:currentColor;transform:translateY(-1px)}
 .trading-candles{display:inline;width:.875rem;height:.875rem;margin:0 .25rem;vertical-align:baseline;transform:translateY(-1px)}
 @keyframes tradingCandleScroll{0%{transform:translateX(0)}4.444%{transform:translateX(-4px)}16.667%{transform:translateX(-4px)}21.111%{transform:translateX(-8px)}33.333%{transform:translateX(-8px)}37.778%{transform:translateX(-12px)}50%{transform:translateX(-12px)}54.444%{transform:translateX(-16px)}66.667%{transform:translateX(-16px)}71.111%{transform:translateX(-20px)}83.333%{transform:translateX(-20px)}87.778%{transform:translateX(-24px)}100%{transform:translateX(-24px)}}
@@ -44,70 +46,75 @@ h2{font-size:1.875rem;letter-spacing:-.035em}
 .trading-candle{animation:tradingCandlePrint 9s ease-out infinite backwards;transform-box:view-box}
 @media (prefers-reduced-motion:reduce){.trading-candle-track,.trading-candle{animation:none}}
 #runner{display:block;position:fixed;top:0;right:0;width:56px;height:100vh;height:100dvh;pointer-events:none;background:transparent;z-index:10}
-.iso{--anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;--anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;--anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;--anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;--anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;--anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;--anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;--anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);--anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;}@media (prefers-color-scheme:light){.iso{--anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;--anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;--anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;--anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;--anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;--anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;--anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;--anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;}}.fw{cursor:grab;touch-action:pan-y;outline:none}.fw:active{cursor:grabbing}.fw:focus-visible{outline:1px solid var(--line);outline-offset:6px}
-@media (min-width:640px){main{padding:5.5rem 4rem 4rem 1.5rem}.work{margin-top:4.5rem}}
+.iso{--anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;--anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;--anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;--anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;--anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;--anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;--anatomy-red:#b42332;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;--anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);--anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;}@media (prefers-color-scheme:light){.iso{--anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;--anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;--anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;--anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;--anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;--anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;--anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;--anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;}}.fw{cursor:pointer;touch-action:pan-y;outline:none}.fw:focus-visible{outline:1px solid var(--line);outline-offset:6px}
+@media (min-width:640px){main{padding:5.5rem 1.5rem 4rem}.work{margin-top:4.5rem}}
+.berkel-sheet{--sheet-fade:0;border:0;padding:0;margin:0;background:var(--bg);color:var(--fg);width:100%;max-width:none;max-height:92dvh;position:fixed;inset:auto 0 0 0;border-radius:16px 16px 0 0;box-shadow:none;transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,0,1)}
+.berkel-sheet.is-open{transform:translateY(0)}
+.berkel-sheet.is-dragging{transition:none}
+.berkel-sheet::backdrop{background:rgb(20 20 20 / calc(.28 * (1 - var(--sheet-fade))));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .32s cubic-bezier(.32,.72,0,1)}
+.berkel-sheet.is-dragging::backdrop{transition:none}
+@media (prefers-color-scheme:dark){.berkel-sheet::backdrop{background:rgb(0 0 0 / calc(.46 * (1 - var(--sheet-fade))))}}
+.berkel-sheet-inner{display:flex;flex-direction:column;max-height:92dvh;overflow:hidden;padding:0 1.25rem calc(1.25rem + env(safe-area-inset-bottom))}
+.berkel-grab{display:flex;justify-content:center;padding:.55rem 0 .15rem;touch-action:none;cursor:grab}
+.berkel-grab span{display:block;width:2.25rem;height:.28rem;border-radius:99px;background:var(--line)}
+.berkel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:.35rem 0 .85rem;touch-action:none}
+.berkel-head h2{font-size:1.5rem;letter-spacing:-.03em}
+.berkel-sub{margin:.15rem 0 0;color:var(--muted);font-size:.875rem}
+.berkel-close{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:1.35rem;line-height:1;padding:.35rem .2rem;cursor:pointer;touch-action:manipulation}
+.berkel-close:hover,.berkel-close:focus-visible{color:var(--fg)}
+.berkel-body{flex:1;min-height:0;overflow:auto;padding-bottom:.25rem;-webkit-overflow-scrolling:touch}
+.berkel-body p{margin:.75rem 0 0;color:var(--muted);line-height:1.625}
+.berkel-gallery{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:1.1rem;padding-bottom:.2rem;-webkit-overflow-scrolling:touch}
+.berkel-gallery figure{flex:0 0 78%;margin:0;scroll-snap-align:start}
+.berkel-gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.berkel-gallery figcaption,.berkel-credit{margin:.4rem 0 0;color:var(--muted);font-size:.75rem;line-height:1.4}
+.berkel-credit{margin-top:.55rem}
+.berkel-video{position:relative;aspect-ratio:16/9;margin-top:1.1rem;background:var(--line)}
+.berkel-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.berkel-prices{list-style:none;margin:1.1rem 0 0;padding:0}
+.berkel-prices li{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.45rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9375rem}
+.berkel-prices li:last-child{border-bottom:1px solid var(--line)}
+.berkel-prices .meta{display:block;font-size:.75rem}
+.berkel-more{margin:1rem 0 0}
+@media (min-width:640px){
+.berkel-sheet{inset:auto;left:50%;top:50%;bottom:auto;width:min(560px,calc(100vw - 2rem));max-width:560px;max-height:86vh;border-radius:16px;transform:translate(-50%,calc(-50% + 10px));opacity:0;transition:transform .28s cubic-bezier(.32,.72,0,1),opacity .28s cubic-bezier(.32,.72,0,1)}
+.berkel-sheet.is-open{transform:translate(-50%,-50%);opacity:1}
+.berkel-sheet-inner{max-height:86vh;padding:1.15rem 1.35rem 1.35rem}
+.berkel-grab{display:none}
+.berkel-head{padding-top:0;touch-action:auto}
+.berkel-gallery figure{flex-basis:72%}
+}
+@media (prefers-reduced-motion:reduce){.berkel-sheet,.berkel-sheet.is-open{transition:none}.berkel-sheet.is-open{transform:translateY(0);opacity:1}}
+@media (min-width:640px) and (prefers-reduced-motion:reduce){.berkel-sheet.is-open{transform:translate(-50%,-50%)}}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <h1><span class="sr-only">Hugo Demenez</span><svg class="sig" viewBox="0 0 1671.0 290.0" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-<path pathLength="1" style="--s:0.000s;--t:0.420s" d="M117.0 128.0C116.7 127.7 117.7 126.2 115.0 126.0C112.3 125.8 107.2 125.8 101.0 127.0C94.8 128.2 87.0 129.7 78.0 133.0C69.0 136.3 55.0 142.7 47.0 147.0C39.0 151.3 35.0 154.2 30.0 159.0C25.0 163.8 19.8 170.7 17.0 176.0C14.2 181.3 13.8 186.8 13.0 191.0C12.2 195.2 11.8 198.3 12.0 201.0C12.2 203.7 13.0 205.2 14.0 207.0C15.0 208.8 16.0 210.7 18.0 212.0C20.0 213.3 20.3 215.0 26.0 215.0C31.7 215.0 45.8 213.2 52.0 212.0C58.2 210.8 57.8 211.0 63.0 208.0C68.2 205.0 77.7 198.5 83.0 194.0C88.3 189.5 93.0 183.5 95.0 181.0C97.0 178.5 93.5 181.3 95.0 179.0C96.5 176.7 101.2 171.8 104.0 167.0C106.8 162.2 109.8 156.5 112.0 150.0C114.2 143.5 116.2 131.7 117.0 128.0"/>
-<path pathLength="1" style="--s:0.061s;--t:0.344s" d="M78.0 102.0C76.8 100.3 72.8 97.2 71.0 92.0C69.2 86.8 67.2 76.3 67.0 71.0C66.8 65.7 67.5 64.2 70.0 60.0C72.5 55.8 78.3 49.5 82.0 46.0C85.7 42.5 87.7 41.5 92.0 39.0C96.3 36.5 103.3 33.0 108.0 31.0C112.7 29.0 111.5 28.8 120.0 27.0C128.5 25.2 149.0 21.2 159.0 20.0C169.0 18.8 176.5 20.0 180.0 20.0"/>
-<path pathLength="1" style="--s:0.094s;--t:0.195s" d="M117.0 128.0L126.0 119.0"/>
-<path pathLength="1" style="--s:0.097s;--t:0.299s" d="M126.0 119.0C126.7 115.7 127.5 106.2 130.0 99.0C132.5 91.8 137.8 82.0 141.0 76.0C144.2 70.0 146.8 66.0 149.0 63.0C151.2 60.0 153.2 59.2 154.0 58.0C154.8 56.8 150.5 59.8 154.0 56.0C157.5 52.2 170.7 41.0 175.0 35.0C179.3 29.0 179.2 22.5 180.0 20.0"/>
-<path pathLength="1" style="--s:0.121s;--t:0.238s" d="M126.0 119.0C129.7 119.2 141.7 120.3 148.0 120.0C154.3 119.7 157.2 117.7 164.0 117.0C170.8 116.3 184.8 116.2 189.0 116.0"/>
-<path pathLength="1" style="--s:0.132s;--t:0.187s" d="M180.0 20.0L187.0 19.0"/>
-<path pathLength="1" style="--s:0.134s;--t:0.237s" d="M181.0 175.0C181.0 173.0 180.5 166.8 181.0 163.0C181.5 159.2 183.5 155.2 184.0 152.0C184.5 148.8 183.5 146.7 184.0 144.0C184.5 141.3 186.2 140.7 187.0 136.0C187.8 131.3 188.7 119.3 189.0 116.0"/>
-<path pathLength="1" style="--s:0.145s;--t:0.186s" d="M189.0 116.0L196.0 116.0"/>
-<path pathLength="1" style="--s:0.146s;--t:0.286s" d="M196.0 116.0C196.3 113.2 196.7 104.7 198.0 99.0C199.3 93.3 200.5 91.0 204.0 82.0C207.5 73.0 214.2 55.8 219.0 45.0C223.8 34.2 230.7 21.7 233.0 17.0"/>
-<path pathLength="1" style="--s:0.167s;--t:0.194s" d="M196.0 116.0L212.0 116.0"/>
-<path pathLength="1" style="--s:0.170s;--t:0.337s" d="M290.0 89.0C288.3 92.2 283.2 100.8 280.0 108.0C276.8 115.2 273.2 123.8 271.0 132.0C268.8 140.2 267.5 151.5 267.0 157.0C266.5 162.5 267.5 163.2 268.0 165.0C268.5 166.8 269.3 167.2 270.0 168.0C270.7 168.8 270.2 169.7 272.0 170.0C273.8 170.3 277.0 170.7 281.0 170.0C285.0 169.3 291.5 168.0 296.0 166.0C300.5 164.0 303.7 162.2 308.0 158.0C312.3 153.8 318.8 144.2 322.0 141.0C325.2 137.8 325.2 139.3 327.0 139.0C328.8 138.7 332.0 139.0 333.0 139.0"/>
-<path pathLength="1" style="--s:0.202s;--t:0.250s" d="M333.0 139.0C332.8 143.5 331.2 160.2 332.0 166.0C332.8 171.8 336.7 172.5 338.0 174.0C339.3 175.5 336.5 175.7 340.0 175.0C343.5 174.3 354.3 172.5 359.0 170.0C363.7 167.5 366.5 161.7 368.0 160.0"/>
-<path pathLength="1" style="--s:0.216s;--t:0.238s" d="M333.0 139.0C334.2 137.0 336.5 134.7 340.0 127.0C343.5 119.3 351.0 99.5 354.0 93.0C357.0 86.5 357.3 88.8 358.0 88.0"/>
-<path pathLength="1" style="--s:0.228s;--t:0.420s" d="M465.0 194.0C464.7 193.7 465.0 192.2 463.0 192.0C461.0 191.8 457.0 191.7 453.0 193.0C449.0 194.3 444.0 197.2 439.0 200.0C434.0 202.8 428.7 205.7 423.0 210.0C417.3 214.3 409.7 220.7 405.0 226.0C400.3 231.3 397.3 235.8 395.0 242.0C392.7 248.2 391.2 258.2 391.0 263.0C390.8 267.8 392.7 268.8 394.0 271.0C395.3 273.2 397.5 274.8 399.0 276.0C400.5 277.2 401.0 277.7 403.0 278.0C405.0 278.3 407.3 278.5 411.0 278.0C414.7 277.5 421.8 275.8 425.0 275.0C428.2 274.2 427.3 275.0 430.0 273.0C432.7 271.0 436.8 269.0 441.0 263.0C445.2 257.0 451.3 245.8 455.0 237.0C458.7 228.2 461.3 217.2 463.0 210.0C464.7 202.8 464.7 196.7 465.0 194.0"/>
-<path pathLength="1" style="--s:0.280s;--t:0.393s" d="M471.0 136.0C470.3 136.3 467.7 137.3 467.0 138.0C466.3 138.7 467.8 138.7 467.0 140.0C466.2 141.3 465.5 142.3 462.0 146.0C458.5 149.7 450.2 158.5 446.0 162.0C441.8 165.5 441.5 165.5 437.0 167.0C432.5 168.5 422.8 170.3 419.0 171.0C415.2 171.7 415.5 171.3 414.0 171.0C412.5 170.7 411.7 170.5 410.0 169.0C408.3 167.5 405.2 165.0 404.0 162.0C402.8 159.0 402.8 154.5 403.0 151.0C403.2 147.5 403.5 145.5 405.0 141.0C406.5 136.5 407.8 130.0 412.0 124.0C416.2 118.0 422.8 110.7 430.0 105.0C437.2 99.3 446.2 93.8 455.0 90.0C463.8 86.2 478.3 83.3 483.0 82.0"/>
-<path pathLength="1" style="--s:0.322s;--t:0.191s" d="M465.0 194.0L469.0 185.0"/>
-<path pathLength="1" style="--s:0.325s;--t:0.225s" d="M469.0 185.0C469.0 184.0 467.5 185.2 469.0 179.0C470.5 172.8 476.3 154.7 478.0 148.0C479.7 141.3 478.8 140.5 479.0 139.0"/>
-<path pathLength="1" style="--s:0.334s;--t:0.209s" d="M469.0 185.0C470.7 185.0 474.3 186.2 479.0 185.0C483.7 183.8 494.0 179.2 497.0 178.0"/>
-<path pathLength="1" style="--s:0.340s;--t:0.192s" d="M471.0 136.0C471.2 135.7 470.3 134.8 472.0 134.0C473.7 133.2 479.5 131.5 481.0 131.0"/>
-<path pathLength="1" style="--s:0.342s;--t:0.189s" d="M471.0 136.0C471.5 136.5 472.7 138.5 474.0 139.0C475.3 139.5 478.2 139.0 479.0 139.0"/>
-<path pathLength="1" style="--s:0.344s;--t:0.188s" d="M481.0 131.0L479.0 139.0"/>
-<path pathLength="1" style="--s:0.345s;--t:0.199s" d="M481.0 131.0L489.0 115.0"/>
-<path pathLength="1" style="--s:0.349s;--t:0.404s" d="M578.0 91.0C577.3 90.3 576.8 87.5 574.0 87.0C571.2 86.5 564.3 87.5 561.0 88.0C557.7 88.5 558.0 88.0 554.0 90.0C550.0 92.0 541.7 96.3 537.0 100.0C532.3 103.7 528.5 108.8 526.0 112.0C523.5 115.2 523.3 115.3 522.0 119.0C520.7 122.7 519.0 128.5 518.0 134.0C517.0 139.5 515.5 146.8 516.0 152.0C516.5 157.2 519.3 162.0 521.0 165.0C522.7 168.0 523.7 168.5 526.0 170.0C528.3 171.5 532.8 173.2 535.0 174.0C537.2 174.8 536.2 175.2 539.0 175.0C541.8 174.8 548.5 173.7 552.0 173.0C555.5 172.3 557.5 172.0 560.0 171.0C562.5 170.0 564.2 169.7 567.0 167.0C569.8 164.3 574.7 158.8 577.0 155.0C579.3 151.2 580.2 149.8 581.0 144.0C581.8 138.2 582.2 125.7 582.0 120.0C581.8 114.3 580.3 111.7 580.0 110.0"/>
-<path pathLength="1" style="--s:0.394s;--t:0.420s" d="M792.0 174.0C800.3 174.2 831.2 175.2 842.0 175.0C852.8 174.8 853.0 173.8 857.0 173.0C861.0 172.2 862.2 172.0 866.0 170.0C869.8 168.0 876.8 163.5 880.0 161.0C883.2 158.5 882.8 158.3 885.0 155.0C887.2 151.7 891.0 145.7 893.0 141.0C895.0 136.3 896.0 134.2 897.0 127.0C898.0 119.8 899.2 105.3 899.0 98.0C898.8 90.7 897.3 87.7 896.0 83.0C894.7 78.3 894.0 75.5 891.0 70.0C888.0 64.5 882.3 55.5 878.0 50.0C873.7 44.5 869.7 41.0 865.0 37.0C860.3 33.0 854.8 29.0 850.0 26.0C845.2 23.0 843.0 21.3 836.0 19.0C829.0 16.7 818.5 13.0 808.0 12.0C797.5 11.0 781.8 11.5 773.0 13.0C764.2 14.5 759.2 18.7 755.0 21.0C750.8 23.3 750.2 24.0 748.0 27.0C745.8 30.0 743.3 35.5 742.0 39.0C740.7 42.5 740.0 44.5 740.0 48.0C740.0 51.5 741.2 56.8 742.0 60.0C742.8 63.2 742.5 63.7 745.0 67.0C747.5 70.3 753.8 77.0 757.0 80.0C760.2 83.0 759.7 82.8 764.0 85.0C768.3 87.2 777.5 91.2 783.0 93.0C788.5 94.8 792.5 95.5 797.0 96.0C801.5 96.5 807.3 95.7 810.0 96.0C812.7 96.3 812.5 97.7 813.0 98.0"/>
-<path pathLength="1" style="--s:0.488s;--t:0.185s" d="M788.0 176.0L792.0 174.0"/>
-<path pathLength="1" style="--s:0.489s;--t:0.259s" d="M792.0 174.0C792.3 171.2 791.0 166.5 794.0 157.0C797.0 147.5 806.8 126.8 810.0 117.0C813.2 107.2 812.5 101.2 813.0 98.0"/>
-<path pathLength="1" style="--s:0.505s;--t:0.186s" d="M813.0 98.0L817.0 94.0"/>
-<path pathLength="1" style="--s:0.506s;--t:0.222s" d="M817.0 94.0C817.2 91.8 816.7 88.0 818.0 81.0C819.3 74.0 823.8 56.8 825.0 52.0"/>
-<path pathLength="1" style="--s:0.515s;--t:0.209s" d="M817.0 94.0C817.5 94.3 817.8 95.7 820.0 96.0C822.2 96.3 825.3 96.5 830.0 96.0C834.7 95.5 845.0 93.5 848.0 93.0"/>
-<path pathLength="1" style="--s:0.521s;--t:0.390s" d="M938.0 147.0C938.5 144.3 940.0 134.8 941.0 131.0C942.0 127.2 942.8 125.8 944.0 124.0C945.2 122.2 947.0 121.5 948.0 120.0C949.0 118.5 947.0 118.5 950.0 115.0C953.0 111.5 961.7 102.8 966.0 99.0C970.3 95.2 972.5 94.0 976.0 92.0C979.5 90.0 982.0 88.0 987.0 87.0C992.0 86.0 1002.2 85.8 1006.0 86.0C1009.8 86.2 1008.8 86.7 1010.0 88.0C1011.2 89.3 1012.8 91.5 1013.0 94.0C1013.2 96.5 1011.8 100.0 1011.0 103.0C1010.2 106.0 1009.7 109.2 1008.0 112.0C1006.3 114.8 1004.7 116.8 1001.0 120.0C997.3 123.2 991.8 127.5 986.0 131.0C980.2 134.5 971.5 138.5 966.0 141.0C960.5 143.5 957.7 145.0 953.0 146.0C948.3 147.0 940.5 146.8 938.0 147.0"/>
-<path pathLength="1" style="--s:0.563s;--t:0.263s" d="M938.0 147.0C938.0 148.7 937.5 154.0 938.0 157.0C938.5 160.0 938.5 162.2 941.0 165.0C943.5 167.8 949.3 172.5 953.0 174.0C956.7 175.5 958.2 174.7 963.0 174.0C967.8 173.3 975.8 172.5 982.0 170.0C988.2 167.5 997.0 160.8 1000.0 159.0"/>
-<path pathLength="1" style="--s:0.580s;--t:0.212s" d="M1035.0 174.0C1035.7 173.5 1038.2 172.8 1039.0 171.0C1039.8 169.2 1038.7 167.2 1040.0 163.0C1041.3 158.8 1045.8 148.8 1047.0 146.0"/>
-<path pathLength="1" style="--s:0.586s;--t:0.333s" d="M1047.0 146.0C1049.2 145.2 1054.5 146.5 1060.0 141.0C1065.5 135.5 1074.3 120.0 1080.0 113.0C1085.7 106.0 1090.3 102.2 1094.0 99.0C1097.7 95.8 1098.2 95.5 1102.0 94.0C1105.8 92.5 1113.2 90.7 1117.0 90.0C1120.8 89.3 1123.3 89.3 1125.0 90.0C1126.7 90.7 1127.0 89.8 1127.0 94.0C1127.0 98.2 1126.2 107.7 1125.0 115.0C1123.8 122.3 1120.7 133.3 1120.0 138.0C1119.3 142.7 1120.8 142.2 1121.0 143.0"/>
-<path pathLength="1" style="--s:0.617s;--t:0.250s" d="M1047.0 146.0C1047.3 143.0 1047.8 134.3 1049.0 128.0C1050.2 121.7 1051.7 115.3 1054.0 108.0C1056.3 100.7 1061.2 88.7 1063.0 84.0C1064.8 79.3 1064.2 80.7 1065.0 80.0C1065.8 79.3 1067.5 80.0 1068.0 80.0"/>
-<path pathLength="1" style="--s:0.631s;--t:0.212s" d="M1110.0 173.0L1121.0 143.0"/>
-<path pathLength="1" style="--s:0.637s;--t:0.186s" d="M1121.0 143.0L1127.0 141.0"/>
-<path pathLength="1" style="--s:0.639s;--t:0.187s" d="M1127.0 138.0C1127.2 137.7 1127.7 136.0 1128.0 136.0C1128.3 136.0 1129.2 137.7 1129.0 138.0C1128.8 138.3 1127.3 138.0 1127.0 138.0"/>
-<path pathLength="1" style="--s:0.640s;--t:0.183s" d="M1127.0 138.0L1127.0 141.0"/>
-<path pathLength="1" style="--s:0.641s;--t:0.400s" d="M1127.0 141.0C1128.2 140.5 1131.5 141.0 1134.0 138.0C1136.5 135.0 1137.5 129.2 1142.0 123.0C1146.5 116.8 1155.7 105.8 1161.0 101.0C1166.3 96.2 1168.3 95.8 1174.0 94.0C1179.7 92.2 1190.7 89.8 1195.0 90.0C1199.3 90.2 1199.3 92.7 1200.0 95.0C1200.7 97.3 1199.7 99.8 1199.0 104.0C1198.3 108.2 1198.2 113.5 1196.0 120.0C1193.8 126.5 1188.3 135.5 1186.0 143.0C1183.7 150.5 1181.7 160.3 1182.0 165.0C1182.3 169.7 1184.2 170.5 1188.0 171.0C1191.8 171.5 1201.5 168.8 1205.0 168.0C1208.5 167.2 1206.7 168.2 1209.0 166.0C1211.3 163.8 1217.3 156.8 1219.0 155.0"/>
-<path pathLength="1" style="--s:0.685s;--t:0.390s" d="M1246.0 147.0C1246.5 144.3 1248.0 134.8 1249.0 131.0C1250.0 127.2 1250.8 125.8 1252.0 124.0C1253.2 122.2 1255.0 121.5 1256.0 120.0C1257.0 118.5 1255.0 118.5 1258.0 115.0C1261.0 111.5 1269.7 102.8 1274.0 99.0C1278.3 95.2 1280.5 94.0 1284.0 92.0C1287.5 90.0 1290.0 88.0 1295.0 87.0C1300.0 86.0 1310.2 85.8 1314.0 86.0C1317.8 86.2 1316.8 86.7 1318.0 88.0C1319.2 89.3 1320.8 91.5 1321.0 94.0C1321.2 96.5 1319.8 100.0 1319.0 103.0C1318.2 106.0 1317.7 109.2 1316.0 112.0C1314.3 114.8 1312.7 116.8 1309.0 120.0C1305.3 123.2 1299.8 127.5 1294.0 131.0C1288.2 134.5 1279.5 138.5 1274.0 141.0C1268.5 143.5 1265.7 145.0 1261.0 146.0C1256.3 147.0 1248.5 146.8 1246.0 147.0"/>
-<path pathLength="1" style="--s:0.727s;--t:0.263s" d="M1246.0 147.0C1246.0 148.7 1245.5 154.0 1246.0 157.0C1246.5 160.0 1246.5 162.2 1249.0 165.0C1251.5 167.8 1257.3 172.5 1261.0 174.0C1264.7 175.5 1266.2 174.7 1271.0 174.0C1275.8 173.3 1283.8 172.5 1290.0 170.0C1296.2 167.5 1305.0 160.8 1308.0 159.0"/>
-<path pathLength="1" style="--s:0.744s;--t:0.201s" d="M1348.0 172.0L1354.0 152.0"/>
-<path pathLength="1" style="--s:0.748s;--t:0.255s" d="M1354.0 152.0C1353.8 151.7 1352.7 153.7 1353.0 150.0C1353.3 146.3 1353.7 139.2 1356.0 130.0C1358.3 120.8 1364.0 103.5 1367.0 95.0C1370.0 86.5 1372.8 81.7 1374.0 79.0"/>
-<path pathLength="1" style="--s:0.763s;--t:0.404s" d="M1354.0 152.0C1356.3 150.8 1363.2 150.5 1368.0 145.0C1372.8 139.5 1377.7 126.3 1383.0 119.0C1388.3 111.7 1395.3 105.0 1400.0 101.0C1404.7 97.0 1407.2 96.5 1411.0 95.0C1414.8 93.5 1419.7 92.5 1423.0 92.0C1426.3 91.5 1428.8 91.2 1431.0 92.0C1433.2 92.8 1435.2 95.7 1436.0 97.0C1436.8 98.3 1436.7 95.8 1436.0 100.0C1435.3 104.2 1434.3 114.5 1432.0 122.0C1429.7 129.5 1424.3 137.7 1422.0 145.0C1419.7 152.3 1417.8 161.5 1418.0 166.0C1418.2 170.5 1421.3 170.8 1423.0 172.0C1424.7 173.2 1424.5 173.7 1428.0 173.0C1431.5 172.3 1439.8 170.3 1444.0 168.0C1448.2 165.7 1451.5 160.5 1453.0 159.0"/>
-<path pathLength="1" style="--s:0.808s;--t:0.390s" d="M1483.0 147.0C1483.5 144.3 1485.0 134.8 1486.0 131.0C1487.0 127.2 1487.8 125.8 1489.0 124.0C1490.2 122.2 1492.0 121.5 1493.0 120.0C1494.0 118.5 1492.0 118.5 1495.0 115.0C1498.0 111.5 1506.7 102.8 1511.0 99.0C1515.3 95.2 1517.5 94.0 1521.0 92.0C1524.5 90.0 1527.0 88.0 1532.0 87.0C1537.0 86.0 1547.2 85.8 1551.0 86.0C1554.8 86.2 1553.8 86.7 1555.0 88.0C1556.2 89.3 1557.8 91.5 1558.0 94.0C1558.2 96.5 1556.8 100.0 1556.0 103.0C1555.2 106.0 1554.7 109.2 1553.0 112.0C1551.3 114.8 1549.7 116.8 1546.0 120.0C1542.3 123.2 1536.8 127.5 1531.0 131.0C1525.2 134.5 1516.5 138.5 1511.0 141.0C1505.5 143.5 1502.7 145.0 1498.0 146.0C1493.3 147.0 1485.5 146.8 1483.0 147.0"/>
-<path pathLength="1" style="--s:0.850s;--t:0.263s" d="M1483.0 147.0C1483.0 148.7 1482.5 154.0 1483.0 157.0C1483.5 160.0 1483.5 162.2 1486.0 165.0C1488.5 167.8 1494.3 172.5 1498.0 174.0C1501.7 175.5 1503.2 174.7 1508.0 174.0C1512.8 173.3 1520.8 172.5 1527.0 170.0C1533.2 167.5 1542.0 160.8 1545.0 159.0"/>
-<path pathLength="1" style="--s:0.867s;--t:0.376s" d="M1655.0 89.0C1654.3 90.7 1652.3 96.7 1651.0 99.0C1649.7 101.3 1650.5 100.5 1647.0 103.0C1643.5 105.5 1637.0 108.8 1630.0 114.0C1623.0 119.2 1613.5 126.5 1605.0 134.0C1596.5 141.5 1583.7 153.8 1579.0 159.0C1574.3 164.2 1576.8 162.3 1577.0 165.0C1577.2 167.7 1573.2 174.2 1580.0 175.0C1586.8 175.8 1605.5 171.0 1618.0 170.0C1630.5 169.0 1648.8 169.2 1655.0 169.0"/>
-<path pathLength="1" style="--s:0.906s;--t:0.245s" d="M1587.0 93.0C1590.2 92.2 1599.8 89.2 1606.0 88.0C1612.2 86.8 1616.3 86.3 1624.0 86.0C1631.7 85.7 1646.8 85.5 1652.0 86.0C1657.2 86.5 1654.5 88.5 1655.0 89.0"/>
-<path pathLength="1" style="--s:0.919s;--t:0.184s" d="M1655.0 89.0L1659.0 88.0"/>
+    <h1 class="sig-host is-writing" tabindex="0"><span class="sr-only">Hugo Demenez</span><svg class="sig" xmlns="http://www.w3.org/2000/svg" viewBox="167.7 3.7 1334.6 281.9137" preserveAspectRatio="xMinYMid meet" fill="none" stroke="currentColor" stroke-width="8.6" stroke-linecap="round" stroke-linejoin="round" overflow="visible" aria-hidden="true" focusable="false">
+  <path pathLength="1" style="--s:0.000s;--t:0.065s" d="M 224 8 C 231 14, 234 24, 235 40 C 236 82, 237 116, 231 142 C 224 164, 210 179, 188 190"/>
+  <path pathLength="1" style="--s:0.097s;--t:0.059s" d="M 288 16 C 295 25, 299 42, 300 66 C 301 106, 301 138, 297 162 C 295 173, 289 180, 280 185"/>
+  <path pathLength="1" style="--s:0.191s;--t:0.050s" d="M 172 118 C 206 118, 242 116, 276 111 C 292 108, 303 105, 312 102"/>
+  <path pathLength="1" style="--s:0.285s;--t:0.065s" d="M 384 116 C 386 138, 391 166, 402 178 C 411 186, 424 185, 434 174 C 446 158, 454 126, 456 92 C 456 85, 454 81, 450 80"/>
+  <path pathLength="1" style="--s:0.392s;--t:0.068s" d="M 588 114 C 574 113, 553 113, 544 115 C 534 118, 531 137, 531 159 C 531 176, 537 183, 549 183 C 565 183, 580 164, 587 139 C 590 128, 590 119, 588 114"/>
+  <path pathLength="1" style="--s:0.472s;--t:0.114s" d="M 588 114 C 587 139, 592 169, 602 204 C 610 232, 615 254, 613 262 C 610 268, 584 275, 550 280 C 526 282, 512 282, 509 278 C 506 273, 513 256, 531 236 C 553 214, 580 203, 613 196 C 628 193, 640 190, 650 188"/>
+  <path pathLength="1" style="--s:0.630s;--t:0.068s" d="M 736 118 C 723 115, 707 116, 697 124 C 685 134, 684 162, 693 176 C 702 188, 726 189, 740 178 C 753 167, 754 141, 744 127 C 743 125, 746 122, 753 119"/>
+  <path pathLength="1" style="--s:0.777s;--t:0.055s" d="M 894 22 C 895 74, 898 130, 898 182"/>
+  <path pathLength="1" style="--s:0.854s;--t:0.087s" d="M 894 22 C 942 44, 990 88, 1002 134 C 1009 159, 999 177, 974 182 C 952 186, 922 185, 898 182"/>
+  <path pathLength="1" style="--s:0.976s;--t:0.083s" d="M 990 166 C 1016 148, 1046 124, 1050 106 C 1053 97, 1039 95, 1020 102 C 1001 109, 987 124, 989 144 C 992 166, 1015 184, 1046 187 C 1058 188, 1067 185, 1074 180"/>
+  <path pathLength="1" style="--s:1.088s;--t:0.118s" d="M 1094 116 C 1095 142, 1096 168, 1097 187 C 1097 160, 1098 122, 1104 105 C 1109 96, 1128 97, 1139 108 C 1146 116, 1146 154, 1143 182 C 1144 156, 1148 120, 1157 106 C 1165 98, 1183 103, 1196 119 C 1204 128, 1206 156, 1204 185"/>
+  <path pathLength="1" style="--s:1.232s;--t:0.082s" d="M 1198 168 C 1226 152, 1260 126, 1266 109 C 1269 100, 1256 98, 1237 104 C 1219 111, 1210 124, 1212 146 C 1215 168, 1238 186, 1264 188 C 1274 188, 1282 184, 1289 179"/>
+  <path pathLength="1" style="--s:1.340s;--t:0.079s" d="M 1304 116 C 1305 142, 1306 166, 1307 184 C 1307 158, 1309 120, 1316 105 C 1323 97, 1342 101, 1356 117 C 1365 127, 1366 156, 1363 184"/>
+  <path pathLength="1" style="--s:1.444s;--t:0.077s" d="M 1360 156 C 1386 144, 1414 124, 1418 108 C 1420 98, 1408 97, 1391 104 C 1374 112, 1366 132, 1368 158 C 1370 178, 1389 187, 1412 187 C 1421 187, 1428 185, 1434 183"/>
+  <path pathLength="1" style="--s:1.545s;--t:0.075s" d="M 1420 103 C 1440 103, 1464 103, 1482 104 C 1469 129, 1440 165, 1422 185 C 1418 189, 1421 191, 1435 191 C 1456 191, 1478 191, 1498 189"/>
 </svg></h1>
   </header>
 
   <section class="why">
     <h2>Why engineering?</h2>
     <p class="copy">As a kid I wandered looking at the sky, asking myself how such machines <canvas id="plane" role="img" aria-label="A small high-wing trainer plane marked F-HUGO"></canvas>could stay up there. That question is what pulled me into engineering.</p>
-    <p class="copy">From there I kept tinkering with code and with machines. I am always drawn to work that lasts and does its job without breaking. A Berkel flywheel is that idea in a smaller form: decades of use, ham sliced as fine as dentelle.</p>
+    <p class="copy">From there I kept tinkering with code and machines, always drawn to work that lasts and does its job without breaking.</p>
+    <p class="copy">A <a class="lnk" id="berkel-link" href="https://www.theberkelworld.com/en/slicers/flywheel-slicers.html" rel="noopener noreferrer" target="_blank">Berkel flywheel</a> is one example of that: decades of use, still slicing ham as fine as dentelle.</p>
     <div class="iso fw" id="fw" tabindex="0" role="img" aria-label="Berkel volano flywheel slicer"><canvas id="slicer" aria-hidden="true"></canvas>
     </div>
   </section>
@@ -124,6 +131,44 @@ h2{font-size:1.875rem;letter-spacing:-.035em}
   </section>
   <p class="copy social">I don’t spend much time on social networks; when I scout, it’s <a class="lnk" href="https://x.com/hugodemenez" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" viewBox="0 0 1200 1227"><path d="M714.163 519.284 1160.89 0h-105.86L667.137 450.887 357.328 0H0l468.492 681.821L0 1226.37h105.866l409.625-476.152 327.181 476.152H1200L714.137 519.284h.026ZM569.165 687.828l-47.468-67.894L144.011 79.694h162.604l304.797 435.991 47.468 67.894 396.2 566.721H892.476L569.165 687.854v-.026Z"/></svg>@hugodemenez</a> for the latest in AI and design.</p>
 </main>
+<dialog class="berkel-sheet" id="berkel-sheet" aria-labelledby="berkel-title">
+  <div class="berkel-sheet-inner">
+    <div class="berkel-grab" aria-hidden="true"><span></span></div>
+    <div class="berkel-head">
+      <div>
+        <h2 id="berkel-title">Berkel Volano</h2>
+        <p class="berkel-sub">Manual flywheel slicer · Since 1898</p>
+      </div>
+      <button class="berkel-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="berkel-body">
+      <p>A purely mechanical flywheel drives a synchronized carriage and circular blade, with an integrated stone sharpener and no electronics. It is built to slice prosciutto paper-thin and to keep doing that work for decades.</p>
+      <div class="berkel-gallery">
+        <figure>
+          <img data-src="assets/berkel/berkel-ham.webp" alt="Red Berkel Volano with a cured ham clamped on the carriage" width="960" height="934">
+          <figcaption>Cured ham clamped on the carriage.</figcaption>
+        </figure>
+        <figure>
+          <img data-src="assets/berkel/berkel-pedestal.webp" alt="Restored red Berkel Volano on a cast-iron pedestal at the Museo del Prosciutto in Parma" width="640" height="960">
+          <figcaption>Restored Volano on a cast-iron pedestal, Museo del Prosciutto, Parma.</figcaption>
+        </figure>
+        <figure>
+          <img data-src="assets/berkel/berkel-vintage.webp" alt="Century-old weathered red Berkel flywheel slicer" width="960" height="779">
+          <figcaption>A century-old weathered flywheel slicer.</figcaption>
+        </figure>
+      </div>
+      <p class="berkel-credit">Photos: Wikimedia Commons (CC BY-SA)</p>
+      <div class="berkel-video" id="berkel-video"></div>
+      <ul class="berkel-prices">
+        <li><span><a class="lnk" href="https://www.theberkelworld.com/en/slicers/flywheel-slicers/volano-b2.html" rel="noopener noreferrer" target="_blank">Volano B2</a><span class="meta">265 mm · home</span></span><span>€7,299</span></li>
+        <li><span><a class="lnk" href="https://www.theberkelworld.com/en/slicers/flywheel-slicers/volano-b3.html" rel="noopener noreferrer" target="_blank">Volano B3</a><span class="meta">300 mm · home</span></span><span>€7,749</span></li>
+        <li><span><a class="lnk" href="https://www.theberkelworld.com/en/slicers/flywheel-slicers/volano-b116-b116a-b116sa.html" rel="noopener noreferrer" target="_blank">Volano B116</a><span class="meta">350 mm · pro</span></span><span>€14,349</span></li>
+        <li><span><a class="lnk" href="https://www.theberkelworld.com/en/slicers/flywheel-slicers/volano-l16.html" rel="noopener noreferrer" target="_blank">Volano L16</a><span class="meta">historic revival</span></span><span>€15,579</span></li>
+      </ul>
+      <p class="berkel-more"><a class="lnk" href="https://www.theberkelworld.com/en/slicers/flywheel-slicers.html" rel="noopener noreferrer" target="_blank">View all flywheel slicers on Berkel ↗</a></p>
+    </div>
+  </div>
+</dialog>
 <canvas id="runner" role="img" aria-label="A small paper figure running down the right edge as the page scrolls, leaving footsteps"></canvas>
 <script src="plane-model.js"></script>
 <script src="slicer-model.js"></script>
@@ -438,7 +483,7 @@ function measure(){
     view.dpr=dpr;
     cv.width=Math.round(view.W*dpr);cv.height=Math.round(view.H*dpr);
   }
-  view.scale=innerWidth<640?.21:.235;
+  view.scale=innerWidth<640?.082:.11;
   W=view.W;H=view.H;
   topPad=Math.min(52,H*.12);bottomPad=Math.min(60,H*.12);
   maxScroll=Math.max(0,document.documentElement.scrollHeight-innerHeight);
@@ -471,11 +516,12 @@ sprite.hidden=true;
 sprite.setAttribute("aria-hidden","true");
 document.body.append(sprite);
 const pen=sprite.getContext("2d");
-let jump="edge", elapsed=0, anchorX, anchorY, size, wall, origin, down;
+let jump="inline", elapsed=0, anchorX, anchorY, size, wall, origin, down;
 const scene=document.createElement("canvas"), brush=scene.getContext("2d");
 scene.style.cssText="position:absolute;left:0;bottom:-3px;height:48px;pointer-events:none";
 home.append(scene);
-let inView=true, activity="jog", age=0, duration=0, clock=0, stridePhase=0, current, departure;
+let inView=true, activity="type", age=0, duration=0, clock=0, stridePhase=0, current, departure;
+let burstUntil=0;
 // Mirrored stage: the CRT desk sits on the left beside "Hobbies", the stool just right of it,
 // and the landing / jogging / stretching spot is on the right, past the stool.
 const SCENE_UNITS=740, startX=630, deskX=210;
@@ -564,12 +610,19 @@ function dock(){
   jump="inline";
   sprite.hidden=true;
   clock=stridePhase=0;
-  enter(Math.random()<.65?"jog":"walk");
+  enter("walk");
 }
-function edge(){
+function celebrate(){
+  if(still.matches)return;
+  burstUntil=time+1.2;
+  speed.v=4.4;vel=dir*speed.v*unit();
+  state=1;release();
+}
+function edge(burst){
   jump="edge";sprite.hidden=true;drawScene();
   x=progressX();vel=pendingDy=speed.v=0;
   stand();
+  if(burst)celebrate();
 }
 function back(){
   if(still.matches){edge();draw();return;}
@@ -737,6 +790,11 @@ function step(dt){
   time+=dt;
   const top=xTop(), bottom=xBottom(), vmax=maxSpeed();
   const dy=pendingDy;pendingDy=0;
+  if(burstUntil && time<burstUntil){
+    vel=dir*4.4*unit();
+  }else if(burstUntil){
+    burstUntil=0;
+  }
   if(intro && dy!==0)intro=false;           // user scroll hands off with current position and velocity
   if(intro){
     introT+=dt;
@@ -818,7 +876,7 @@ function tick(now){
     elapsed+=dt;time+=dt;
     if(jump==="inline"&&inView)advanceScene(dt);
     if(jump==="flight"&&elapsed>=1.04){locate();dock();}
-    if(jump==="return"&&elapsed>=.86)edge();
+    if(jump==="return"&&elapsed>=.86)edge(true);
   }else if(dt>0){
     const n=Math.max(1,Math.ceil(dt/(1/120)));
     for(let i=0;i<n;i++)step(dt/n);
@@ -829,8 +887,10 @@ function tick(now){
 }
 function start(){if(visible&&!still.matches&&!frame&&(jump!=="inline"||inView))frame=requestAnimationFrame(tick);}
 function placeStill(){
-  intro=false;vel=0;x=progressX();speed.v=0;
+  intro=false;vel=0;speed.v=0;burstUntil=0;
   fold.v=0;
+  if(jump==="inline"){drawScene();draw();return;}
+  x=progressX();
   stand();draw();
 }
 function onResize(){
@@ -847,10 +907,11 @@ function onResize(){
   }
   if(x===null){
     dir=1;
-    const doIntro=!still.matches;
-    x=doIntro?xBottom():progressX();
+    x=progressX();
     vel=0;stand();
-    if(doIntro){intro=true;introT=0;planIntro();release();}
+    jump="inline";
+    enter("type");
+    clock=stridePhase=0;
   }else if(oldH && oldH!==H){
     // Keep his place on screen when the viewport height changes (iOS toolbar), never snap.
     x+=H-oldH;
@@ -886,6 +947,162 @@ R.darkMQ.addEventListener("change",()=>{readTheme();drawScene();draw();});
 still.addEventListener("change",onResize);
 document.addEventListener("visibilitychange",()=>{last=0;});
 onResize();
+})();
+</script>
+<script>
+(() => {
+const link = document.getElementById("berkel-link");
+const sheet = document.getElementById("berkel-sheet");
+const video = document.getElementById("berkel-video");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const desktop = matchMedia("(min-width:640px)");
+let closing = 0, drag = null, scrollY = 0;
+function loadMedia() {
+  sheet.querySelectorAll("img[data-src]").forEach((img) => {
+    if (!img.getAttribute("src")) img.src = img.dataset.src;
+  });
+  if (!video.querySelector("iframe")) {
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/9GJ31L9zAn0";
+    frame.title = "Berkel International Volano B114";
+    frame.allow = "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    video.append(frame);
+  }
+}
+function unloadMedia() {
+  video.replaceChildren();
+}
+function openSheet() {
+  if (sheet.open) return;
+  scrollY = window.scrollY;
+  document.documentElement.style.overflow = "hidden";
+  loadMedia();
+  sheet.showModal();
+  if (still.matches) sheet.classList.add("is-open");
+  else requestAnimationFrame(() => sheet.classList.add("is-open"));
+}
+function finishClose() {
+  closing = 0;
+  sheet.classList.remove("is-open", "is-dragging");
+  sheet.style.transform = "";
+  sheet.style.transition = "";
+  sheet.style.removeProperty("--sheet-fade");
+  if (sheet.open) sheet.close();
+  unloadMedia();
+  document.documentElement.style.overflow = "";
+  window.scrollTo(0, scrollY);
+}
+function closeSheet() {
+  if (!sheet.open || closing) return;
+  if (still.matches) { finishClose(); return; }
+  closing = 1;
+  const dragged = sheet.style.transform;
+  sheet.classList.remove("is-dragging");
+  if (dragged) {
+    sheet.style.transition = "none";
+    sheet.classList.remove("is-open");
+    sheet.offsetHeight;
+    sheet.style.transition = "";
+  } else {
+    sheet.classList.remove("is-open");
+  }
+  sheet.style.transform = "";
+  sheet.style.removeProperty("--sheet-fade");
+  const done = (e) => {
+    if (e && e.target !== sheet) return;
+    sheet.removeEventListener("transitionend", done);
+    finishClose();
+  };
+  sheet.addEventListener("transitionend", done);
+  setTimeout(() => { if (closing) finishClose(); }, 400);
+}
+link.addEventListener("click", (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  e.preventDefault();
+  openSheet();
+});
+sheet.querySelector(".berkel-close").addEventListener("click", closeSheet);
+sheet.addEventListener("cancel", (e) => { e.preventDefault(); closeSheet(); });
+sheet.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(); });
+const body = sheet.querySelector(".berkel-body");
+function setDrag(dy) {
+  sheet.classList.add("is-dragging");
+  sheet.style.transform = "translateY(" + dy + "px)";
+  sheet.style.setProperty("--sheet-fade", String(Math.min(1, dy / 280)));
+}
+function clearDrag() {
+  sheet.classList.remove("is-dragging");
+  sheet.style.transform = "";
+  sheet.style.removeProperty("--sheet-fade");
+}
+function onTouchStart(e) {
+  if (desktop.matches || !sheet.open || closing || e.touches.length !== 1) return;
+  if (e.target.closest(".berkel-close")) return;
+  const t = e.touches[0];
+  drag = { x: t.clientX, y: t.clientY, t: e.timeStamp, engaged: false, locked: body.scrollTop > 0 };
+}
+function onTouchMove(e) {
+  if (!drag || desktop.matches || e.touches.length !== 1) return;
+  const t = e.touches[0];
+  const dx = t.clientX - drag.x, dy = t.clientY - drag.y;
+  if (!drag.engaged) {
+    if (drag.locked || body.scrollTop > 0 || dy <= 0 || dy <= Math.abs(dx)) return;
+    if (dy < 6) return;
+    drag.engaged = true;
+  }
+  if (e.cancelable) e.preventDefault();
+  setDrag(Math.max(0, dy));
+  drag.dy = Math.max(0, dy);
+  drag.vy = drag.dy / Math.max(1, e.timeStamp - drag.t);
+}
+function onTouchEnd(e) {
+  if (!drag) return;
+  const engaged = drag.engaged, dy = drag.dy || 0, vy = drag.vy || 0;
+  drag = null;
+  if (!engaged) return;
+  if (dy > 110 || (vy > 0.55 && dy > 36)) {
+    sheet.classList.remove("is-dragging");
+    closeSheet();
+    return;
+  }
+  if (still.matches) { clearDrag(); return; }
+  sheet.classList.remove("is-dragging");
+  sheet.style.transform = "";
+  sheet.style.removeProperty("--sheet-fade");
+}
+sheet.addEventListener("touchstart", onTouchStart, { passive: true });
+sheet.addEventListener("touchmove", onTouchMove, { passive: false });
+sheet.addEventListener("touchend", onTouchEnd);
+sheet.addEventListener("touchcancel", onTouchEnd);
+})();
+</script>
+<script>
+(() => {
+const host = document.querySelector("h1.sig-host");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+function rewrite() {
+  if (still.matches) return;
+  const paths = host.querySelectorAll(".sig path");
+  paths.forEach((path) => { path.style.strokeDashoffset = "1"; });
+  host.classList.remove("is-writing");
+  void host.offsetWidth;
+  paths.forEach((path) => { path.style.strokeDashoffset = ""; });
+  host.classList.add("is-writing");
+}
+host.addEventListener("click", rewrite);
+host.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  e.preventDefault();
+  rewrite();
+});
+if (still.matches) host.classList.remove("is-writing");
+else host.classList.add("is-writing");
+still.addEventListener("change", () => {
+  if (still.matches) host.classList.remove("is-writing");
+  else rewrite();
+});
 })();
 </script>
 </body>
