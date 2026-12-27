@@ -35,7 +35,7 @@ h2{font-size:1.875rem;letter-spacing:-.035em}
 @keyframes sig-ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media (min-width:640px){.sig{width:20.75rem}}
 @media (prefers-reduced-motion:reduce){.sig path{animation:none;stroke-dashoffset:0}}
-.fw{margin-top:1.5rem;position:relative}#slicer{display:block;width:100%;aspect-ratio:640/460;height:auto}
+.fw{margin-top:1.5rem;position:relative}#slicer{display:block;width:100%;aspect-ratio:1.12;height:auto;touch-action:pan-y;cursor:grab}#slicer:active{cursor:grabbing}
 #plane{display:inline-block;width:3.1em;height:1.3em;vertical-align:-.32em;margin:0 .12em;pointer-events:none}.copy{margin:0;color:var(--muted);line-height:1.625}.why p{margin-top:.75rem}.work{margin-top:3.5rem}.work p{margin-top:.75rem}.social{margin-top:2.5rem}.lnk{display:inline-flex;align-items:center;gap:.25rem;vertical-align:baseline;font-weight:500;color:var(--fg);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;transition:color .15s}.lnk:hover,.lnk:focus-visible{color:var(--accent,#c2410c)}.lnk svg{width:.75rem;height:.75rem;flex:none;fill:currentColor;transform:translateY(-1px)}
 .trading-candles{display:inline;width:.875rem;height:.875rem;margin:0 .25rem;vertical-align:baseline;transform:translateY(-1px)}
 @keyframes tradingCandleScroll{0%{transform:translateX(0)}4.444%{transform:translateX(-4px)}16.667%{transform:translateX(-4px)}21.111%{transform:translateX(-8px)}33.333%{transform:translateX(-8px)}37.778%{transform:translateX(-12px)}50%{transform:translateX(-12px)}54.444%{transform:translateX(-16px)}66.667%{transform:translateX(-16px)}71.111%{transform:translateX(-20px)}83.333%{transform:translateX(-20px)}87.778%{transform:translateX(-24px)}100%{transform:translateX(-24px)}}
