@@ -46,11 +46,13 @@ h2{font-size:1.875rem;letter-spacing:-.035em}
 #runner{display:block;position:fixed;top:0;right:0;width:56px;height:100vh;height:100dvh;pointer-events:none;background:transparent;z-index:10}
 .iso{--anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;--anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;--anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;--anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;--anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;--anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;--anatomy-red:#b42332;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;--anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);--anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;}@media (prefers-color-scheme:light){.iso{--anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;--anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;--anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;--anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;--anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;--anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;--anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;--anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;}}.fw{cursor:pointer;touch-action:pan-y;outline:none}.fw:focus-visible{outline:1px solid var(--line);outline-offset:6px}
 @media (min-width:640px){main{padding:5.5rem 1.5rem 4rem}.work{margin-top:4.5rem}}
-.berkel-sheet{border:0;padding:0;margin:0;background:var(--bg);color:var(--fg);width:100%;max-width:none;max-height:min(92dvh,100%);position:fixed;inset:auto 0 0 0;border-radius:16px 16px 0 0;box-shadow:none;transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,0,1)}
+.berkel-sheet{--sheet-fade:0;border:0;padding:0;margin:0;background:var(--bg);color:var(--fg);width:100%;max-width:none;max-height:92dvh;position:fixed;inset:auto 0 0 0;border-radius:16px 16px 0 0;box-shadow:none;transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,0,1)}
 .berkel-sheet.is-open{transform:translateY(0)}
-.berkel-sheet::backdrop{background:rgb(20 20 20 / .28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-@media (prefers-color-scheme:dark){.berkel-sheet::backdrop{background:rgb(0 0 0 / .46)}}
-.berkel-sheet-inner{display:flex;flex-direction:column;max-height:min(92dvh,100%);padding:0 1.25rem calc(1.25rem + env(safe-area-inset-bottom))}
+.berkel-sheet.is-dragging{transition:none}
+.berkel-sheet::backdrop{background:rgb(20 20 20 / calc(.28 * (1 - var(--sheet-fade))));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .32s cubic-bezier(.32,.72,0,1)}
+.berkel-sheet.is-dragging::backdrop{transition:none}
+@media (prefers-color-scheme:dark){.berkel-sheet::backdrop{background:rgb(0 0 0 / calc(.46 * (1 - var(--sheet-fade))))}}
+.berkel-sheet-inner{display:flex;flex-direction:column;max-height:92dvh;overflow:hidden;padding:0 1.25rem calc(1.25rem + env(safe-area-inset-bottom))}
 .berkel-grab{display:flex;justify-content:center;padding:.55rem 0 .15rem;touch-action:none;cursor:grab}
 .berkel-grab span{display:block;width:2.25rem;height:.28rem;border-radius:99px;background:var(--line)}
 .berkel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:.35rem 0 .85rem;touch-action:none}
@@ -58,7 +60,7 @@ h2{font-size:1.875rem;letter-spacing:-.035em}
 .berkel-sub{margin:.15rem 0 0;color:var(--muted);font-size:.875rem}
 .berkel-close{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:1.35rem;line-height:1;padding:.35rem .2rem;cursor:pointer;touch-action:manipulation}
 .berkel-close:hover,.berkel-close:focus-visible{color:var(--fg)}
-.berkel-body{overflow:auto;padding-bottom:.25rem;-webkit-overflow-scrolling:touch}
+.berkel-body{flex:1;min-height:0;overflow:auto;padding-bottom:.25rem;-webkit-overflow-scrolling:touch}
 .berkel-body p{margin:.75rem 0 0;color:var(--muted);line-height:1.625}
 .berkel-gallery{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:1.1rem;padding-bottom:.2rem;-webkit-overflow-scrolling:touch}
 .berkel-gallery figure{flex:0 0 78%;margin:0;scroll-snap-align:start}
@@ -546,11 +548,12 @@ sprite.hidden=true;
 sprite.setAttribute("aria-hidden","true");
 document.body.append(sprite);
 const pen=sprite.getContext("2d");
-let jump="edge", elapsed=0, anchorX, anchorY, size, wall, origin, down;
+let jump="inline", elapsed=0, anchorX, anchorY, size, wall, origin, down;
 const scene=document.createElement("canvas"), brush=scene.getContext("2d");
 scene.style.cssText="position:absolute;left:0;bottom:-3px;height:48px;pointer-events:none";
 home.append(scene);
-let inView=true, activity="jog", age=0, duration=0, clock=0, stridePhase=0, current, departure;
+let inView=true, activity="type", age=0, duration=0, clock=0, stridePhase=0, current, departure;
+let burstUntil=0;
 // Mirrored stage: the CRT desk sits on the left beside "Hobbies", the stool just right of it,
 // and the landing / jogging / stretching spot is on the right, past the stool.
 const SCENE_UNITS=740, startX=630, deskX=210;
@@ -641,10 +644,17 @@ function dock(){
   clock=stridePhase=0;
   enter("walk");
 }
-function edge(){
+function celebrate(){
+  if(still.matches)return;
+  burstUntil=time+1.2;
+  speed.v=4.4;vel=dir*speed.v*unit();
+  state=1;release();
+}
+function edge(burst){
   jump="edge";sprite.hidden=true;drawScene();
   x=progressX();vel=pendingDy=speed.v=0;
   stand();
+  if(burst)celebrate();
 }
 function back(){
   if(still.matches){edge();draw();return;}
@@ -812,6 +822,11 @@ function step(dt){
   time+=dt;
   const top=xTop(), bottom=xBottom(), vmax=maxSpeed();
   const dy=pendingDy;pendingDy=0;
+  if(burstUntil && time<burstUntil){
+    vel=dir*4.4*unit();
+  }else if(burstUntil){
+    burstUntil=0;
+  }
   if(intro && dy!==0)intro=false;           // user scroll hands off with current position and velocity
   if(intro){
     introT+=dt;
@@ -893,7 +908,7 @@ function tick(now){
     elapsed+=dt;time+=dt;
     if(jump==="inline"&&inView)advanceScene(dt);
     if(jump==="flight"&&elapsed>=1.04){locate();dock();}
-    if(jump==="return"&&elapsed>=.86)edge();
+    if(jump==="return"&&elapsed>=.86)edge(true);
   }else if(dt>0){
     const n=Math.max(1,Math.ceil(dt/(1/120)));
     for(let i=0;i<n;i++)step(dt/n);
@@ -904,8 +919,10 @@ function tick(now){
 }
 function start(){if(visible&&!still.matches&&!frame&&(jump!=="inline"||inView))frame=requestAnimationFrame(tick);}
 function placeStill(){
-  intro=false;vel=0;x=progressX();speed.v=0;
+  intro=false;vel=0;speed.v=0;burstUntil=0;
   fold.v=0;
+  if(jump==="inline"){drawScene();draw();return;}
+  x=progressX();
   stand();draw();
 }
 function onResize(){
@@ -922,10 +939,11 @@ function onResize(){
   }
   if(x===null){
     dir=1;
-    const doIntro=!still.matches;
-    x=doIntro?xBottom():progressX();
+    x=progressX();
     vel=0;stand();
-    if(doIntro){intro=true;introT=0;planIntro();release();}
+    jump="inline";
+    enter("type");
+    clock=stridePhase=0;
   }else if(oldH && oldH!==H){
     // Keep his place on screen when the viewport height changes (iOS toolbar), never snap.
     x+=H-oldH;
@@ -999,8 +1017,10 @@ function openSheet() {
 }
 function finishClose() {
   closing = 0;
-  sheet.classList.remove("is-open");
+  sheet.classList.remove("is-open", "is-dragging");
   sheet.style.transform = "";
+  sheet.style.transition = "";
+  sheet.style.removeProperty("--sheet-fade");
   if (sheet.open) sheet.close();
   unloadMedia();
   document.documentElement.style.overflow = "";
@@ -1010,7 +1030,18 @@ function closeSheet() {
   if (!sheet.open || closing) return;
   if (still.matches) { finishClose(); return; }
   closing = 1;
-  sheet.classList.remove("is-open");
+  const dragged = sheet.style.transform;
+  sheet.classList.remove("is-dragging");
+  if (dragged) {
+    sheet.style.transition = "none";
+    sheet.classList.remove("is-open");
+    sheet.offsetHeight;
+    sheet.style.transition = "";
+  } else {
+    sheet.classList.remove("is-open");
+  }
+  sheet.style.transform = "";
+  sheet.style.removeProperty("--sheet-fade");
   const done = (e) => {
     if (e && e.target !== sheet) return;
     sheet.removeEventListener("transitionend", done);
@@ -1027,31 +1058,56 @@ link.addEventListener("click", (e) => {
 sheet.querySelector(".berkel-close").addEventListener("click", closeSheet);
 sheet.addEventListener("cancel", (e) => { e.preventDefault(); closeSheet(); });
 sheet.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(); });
-const grab = sheet.querySelector(".berkel-grab");
-const head = sheet.querySelector(".berkel-head");
-function onDragStart(e) {
-  if (desktop.matches || e.button !== 0 || e.target.closest(".berkel-close")) return;
-  drag = { id: e.pointerId, y: e.clientY };
-  e.currentTarget.setPointerCapture(e.pointerId);
-}
-function onDragMove(e) {
-  if (!drag || e.pointerId !== drag.id) return;
-  const dy = Math.max(0, e.clientY - drag.y);
+const body = sheet.querySelector(".berkel-body");
+function setDrag(dy) {
+  sheet.classList.add("is-dragging");
   sheet.style.transform = "translateY(" + dy + "px)";
+  sheet.style.setProperty("--sheet-fade", String(Math.min(1, dy / 280)));
 }
-function onDragEnd(e) {
-  if (!drag || e.pointerId !== drag.id) return;
-  const dy = Math.max(0, e.clientY - drag.y);
-  drag = null;
+function clearDrag() {
+  sheet.classList.remove("is-dragging");
   sheet.style.transform = "";
-  if (dy > 80) closeSheet();
+  sheet.style.removeProperty("--sheet-fade");
 }
-[grab, head].forEach((el) => {
-  el.addEventListener("pointerdown", onDragStart);
-  el.addEventListener("pointermove", onDragMove);
-  el.addEventListener("pointerup", onDragEnd);
-  el.addEventListener("pointercancel", onDragEnd);
-});
+function onTouchStart(e) {
+  if (desktop.matches || !sheet.open || closing || e.touches.length !== 1) return;
+  if (e.target.closest(".berkel-close")) return;
+  const t = e.touches[0];
+  drag = { x: t.clientX, y: t.clientY, t: e.timeStamp, engaged: false, locked: body.scrollTop > 0 };
+}
+function onTouchMove(e) {
+  if (!drag || desktop.matches || e.touches.length !== 1) return;
+  const t = e.touches[0];
+  const dx = t.clientX - drag.x, dy = t.clientY - drag.y;
+  if (!drag.engaged) {
+    if (drag.locked || body.scrollTop > 0 || dy <= 0 || dy <= Math.abs(dx)) return;
+    if (dy < 6) return;
+    drag.engaged = true;
+  }
+  if (e.cancelable) e.preventDefault();
+  setDrag(Math.max(0, dy));
+  drag.dy = Math.max(0, dy);
+  drag.vy = drag.dy / Math.max(1, e.timeStamp - drag.t);
+}
+function onTouchEnd(e) {
+  if (!drag) return;
+  const engaged = drag.engaged, dy = drag.dy || 0, vy = drag.vy || 0;
+  drag = null;
+  if (!engaged) return;
+  if (dy > 110 || (vy > 0.55 && dy > 36)) {
+    sheet.classList.remove("is-dragging");
+    closeSheet();
+    return;
+  }
+  if (still.matches) { clearDrag(); return; }
+  sheet.classList.remove("is-dragging");
+  sheet.style.transform = "";
+  sheet.style.removeProperty("--sheet-fade");
+}
+sheet.addEventListener("touchstart", onTouchStart, { passive: true });
+sheet.addEventListener("touchmove", onTouchMove, { passive: false });
+sheet.addEventListener("touchend", onTouchEnd);
+sheet.addEventListener("touchcancel", onTouchEnd);
 })();
 </script>
 </body>
