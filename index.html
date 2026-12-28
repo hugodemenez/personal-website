@@ -57,13 +57,9 @@ h1.is-writing .sig path{animation:sig-ink var(--t,.3s) cubic-bezier(.33,.1,.2,1)
 .berkel-sheet-inner{display:flex;flex-direction:column;max-height:92dvh;overflow:hidden;padding:0 0 calc(1.25rem + env(safe-area-inset-bottom))}
 .berkel-grab{display:flex;justify-content:center;padding:.55rem var(--sheet-pad) .15rem;touch-action:none;cursor:grab}
 .berkel-grab span{display:block;width:2.25rem;height:.28rem;border-radius:99px;background:var(--line)}
-.berkel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:.35rem var(--sheet-pad) .85rem;touch-action:none}
+.berkel-head{padding:.35rem var(--sheet-pad) .85rem;touch-action:none}
 .berkel-head h2{font-size:1.5rem;letter-spacing:-.03em}
 .berkel-sub{margin:.15rem 0 0;color:var(--muted);font-size:.875rem}
-.berkel-close{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:1.35rem;line-height:1;padding:.35rem .2rem;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none}
-.berkel-close:focus{outline:none}
-.berkel-close:hover,.berkel-close:focus-visible{color:var(--fg)}
-.berkel-close:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 .berkel-body{flex:1;min-height:0;overflow:auto;padding:0 var(--sheet-pad) .25rem;-webkit-overflow-scrolling:touch}
 .berkel-body p{margin:.75rem 0 0;color:var(--muted);line-height:1.625}
 .berkel-gallery{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:1.1rem;padding-bottom:.2rem;-webkit-overflow-scrolling:touch}
@@ -137,11 +133,8 @@ h1.is-writing .sig path{animation:sig-ink var(--t,.3s) cubic-bezier(.33,.1,.2,1)
   <div class="berkel-sheet-inner">
     <div class="berkel-grab" aria-hidden="true"><span></span></div>
     <div class="berkel-head">
-      <div>
-        <h2 id="berkel-title">Berkel Volano</h2>
-        <p class="berkel-sub">Manual flywheel slicer · Since 1898</p>
-      </div>
-      <button class="berkel-close" type="button" aria-label="Close">×</button>
+      <h2 id="berkel-title">Berkel Volano</h2>
+      <p class="berkel-sub">Manual flywheel slicer · Since 1898</p>
     </div>
     <div class="berkel-body">
       <p>A purely mechanical flywheel drives a synchronized carriage and circular blade, with an integrated stone sharpener and no electronics. It is built to slice prosciutto paper-thin and to keep doing that work for decades.</p>
@@ -1025,7 +1018,6 @@ link.addEventListener("click", (e) => {
   e.preventDefault();
   openSheet();
 });
-sheet.querySelector(".berkel-close").addEventListener("click", closeSheet);
 sheet.addEventListener("cancel", (e) => { e.preventDefault(); closeSheet(); });
 sheet.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(); });
 const body = sheet.querySelector(".berkel-body");
@@ -1041,7 +1033,6 @@ function clearDrag() {
 }
 function onTouchStart(e) {
   if (desktop.matches || !sheet.open || closing || e.touches.length !== 1) return;
-  if (e.target.closest(".berkel-close")) return;
   const t = e.touches[0];
   drag = { x: t.clientX, y: t.clientY, t: e.timeStamp, engaged: false, locked: body.scrollTop > 0 };
 }
